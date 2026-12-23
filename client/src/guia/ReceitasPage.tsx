@@ -3,7 +3,7 @@ import Layout, { InstagramCta } from "./Layout";
 
 const recipes = [
   { title: "Pesto de manjericão", ingredients: "Um punhado de manjericão, 1 dente de alho, queijo ralado, castanhas, azeite e sal.", how: "Bata tudo até virar um creme. Sirva com massa ou torrada." },
-  { title: "Vinagrete com salsinha", ingredients: "Tomate, cebola, salsinha picada, vinagre, azeite e sal.", how: "Pique, misture e deixe descansar alguns minutos." },
+  { title: "Malagueta em conserva", ingredients: "Pimentas malagueta, vinagre e uma pitada de sal.", how: "Lave e seque as pimentas, coloque em um pote limpo, cubra com vinagre e guarde na geladeira." },
 ];
 
 export default function ReceitasPage() {

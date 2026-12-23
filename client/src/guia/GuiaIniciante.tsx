@@ -3,14 +3,35 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Droplets, Package, Scissors, Sprout, Sun } from "lucide-react";
 import Layout, { InstagramCta, track } from "./Layout";
 
+type Plant = "manjericao" | "malagueta";
+
+const plants: Record<Plant, { name: string; light: string; lightMore: string; sprout: string; harvest: string; harvestMore: string }> = {
+  manjericao: {
+    name: "Manjericão",
+    light: "Deixe o vaso perto de uma janela com sol por 4 a 6 horas.",
+    lightMore: "Manjericão gosta de calor. Evite vento frio.",
+    sprout: "Costuma nascer em 1 a 2 semanas.",
+    harvest: "Em cerca de 2 meses, colha as pontas, logo acima de um par de folhas.",
+    harvestMore: "Retire as flores quando aparecerem, para a planta continuar dando folhas.",
+  },
+  malagueta: {
+    name: "Pimenta malagueta",
+    light: "Deixe o vaso no lugar com mais sol da casa.",
+    lightMore: "A malagueta gosta de calor e sol direto. Se a planta ficar grande, passe para um vaso maior.",
+    sprout: "Costuma levar de 2 a 4 semanas. Tenha paciência.",
+    harvest: "Depois de alguns meses, colha as pimentas quando ficarem vermelhas.",
+    harvestMore: "Lave as mãos depois de colher, não toque nos olhos e deixe longe de crianças e animais.",
+  },
+};
+
 // Cada tela: uma frase de ação e, se precisar, um "saiba mais".
-const steps = [
+const buildSteps = (plant: (typeof plants)[Plant]) => [
   { icon: Package, title: "Prepare o vaso", text: "Coloque o substrato, deixando um dedo abaixo da borda.", more: "Se o vaso tiver furo no fundo, apoie em um pratinho para a água escorrer." },
   { icon: Sprout, title: "Plante", text: "Espalhe poucas sementes e cubra com uma camada fina de substrato.", more: "Semente muito funda demora ou não nasce." },
   { icon: Droplets, title: "Regue", text: "Deixe a terra úmida, sem encharcar.", more: "Toque na terra com o dedo: se estiver seca, regue. Borrifar evita que as sementes saiam do lugar." },
-  { icon: Sun, title: "Dê luz", text: "Deixe o vaso em um lugar bem claro, perto de uma janela.", more: "A necessidade de sol muda de planta para planta. Confira no sachê da sua semente." },
-  { icon: Sprout, title: "Primeiro broto", text: "Nasceu? Comemore e registre esse momento.", more: "O tempo para brotar muda conforme a semente. Continue mantendo a terra úmida." },
-  { icon: Scissors, title: "Primeira colheita", text: "Com a planta firme e cheia de folhas, colha um pouco por vez.", more: "Deixe sempre folhas na planta para ela continuar crescendo." },
+  { icon: Sun, title: "Dê luz", text: plant.light, more: plant.lightMore },
+  { icon: Sprout, title: "Primeiro broto", text: plant.sprout, more: "Continue mantendo a terra úmida. Nasceu? Comemore e registre esse momento." },
+  { icon: Scissors, title: "Primeira colheita", text: plant.harvest, more: plant.harvestMore },
 ];
 
 const problems = [
@@ -22,8 +43,10 @@ const problems = [
 ];
 
 export default function GuiaIniciante() {
+  const [plant, setPlant] = useState<Plant | null>(null);
   const [index, setIndex] = useState(0);
   const [problem, setProblem] = useState<number | null>(null);
+  const steps = buildSteps(plants[plant ?? "manjericao"]);
   const step = steps[index];
   const Icon = step.icon;
 
@@ -35,7 +58,27 @@ export default function GuiaIniciante() {
     <Layout title="Guia do Kit Iniciante">
       <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C96A3B]">Kit Iniciante</p>
 
-      <div className="mt-3 flex gap-1.5">
+      <h2 className="mc-display mt-2 text-2xl text-[#173D2B]">O que você vai plantar?</h2>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {(Object.keys(plants) as Plant[]).map((key) => (
+          <button
+            key={key}
+            onClick={() => {
+              setPlant(key);
+              setIndex(0);
+              track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta");
+            }}
+            aria-pressed={plant === key}
+            className={`rounded-2xl border px-3 py-4 text-sm font-semibold ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}
+          >
+            {plants[key].name}
+          </button>
+        ))}
+      </div>
+
+      {plant && (
+      <>
+      <div className="mt-5 flex gap-1.5">
         {steps.map((s, i) => (
           <button
             key={s.title}
@@ -66,6 +109,9 @@ export default function GuiaIniciante() {
           Próximo <ArrowRight className="h-4 w-4" />
         </button>
       </div>
+
+      </>
+      )}
 
       <h2 className="mc-display mt-12 text-2xl text-[#173D2B]">Algo deu errado?</h2>
       <div className="mt-4 flex flex-wrap gap-2">
