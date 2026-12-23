@@ -16,7 +16,7 @@ export function InstagramCta({ text }: { text: string }) {
       href={INSTAGRAM_URL}
       target="_blank"
       rel="noreferrer"
-      className="flex w-full items-center justify-center gap-3 rounded-full bg-[#C96A3B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#B75B32]"
+      className="flex w-full items-center justify-center gap-3 rounded-full bg-[var(--accent,#C96A3B)] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#B75B32]"
     >
       <Instagram className="h-4 w-4" /> {text}
     </a>

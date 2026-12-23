@@ -17,11 +17,11 @@ export default function Momento({ title, ask, caption }: { title: string; ask: s
   };
 
   return (
-    <div className="mt-5 rounded-2xl bg-[#173D2B] p-5 text-[#F8F4E9]">
-      <p className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#D98A60]"><Camera className="h-4 w-4" /> Momento para registrar</p>
+    <div className="mt-5 rounded-2xl bg-[var(--deep,#173D2B)] p-5 text-[var(--onDeep,#F8F4E9)]">
+      <p className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[var(--accent,#D98A60)]"><Camera className="h-4 w-4" /> Momento para registrar</p>
       <p className="mc-display mt-2 text-2xl">{title}</p>
       <p className="mt-1 text-sm leading-6 opacity-80">{ask}</p>
-      <button onClick={share} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#C96A3B] px-5 py-3 text-sm font-semibold">
+      <button onClick={share} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent,#C96A3B)] px-5 py-3 text-sm font-semibold">
         {copied ? <><Check className="h-4 w-4" /> Legenda copiada</> : <><Share2 className="h-4 w-4" /> Compartilhar este momento</>}
       </button>
     </div>
