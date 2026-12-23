@@ -122,7 +122,7 @@ export default function GuiaIniciante() {
               })}
             </ul>
 
-            {completed === stage.tasks.length && <p role="status" className="mc-display mt-4 text-center text-xl italic text-[#47734C]">Etapa concluída. Você está fazendo crescer!</p>}
+            {completed === stage.tasks.length && <p role="status" className="mc-display mt-4 text-center text-xl italic text-[#47734C]">Etapa concluída. Sua colheita está mais perto!</p>}
 
             <div className="mt-5 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><Eye className="h-4 w-4" /> O que esperar</p><p className="mt-1">{stage.expect}</p></div>
             <div className="mt-3 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><AlertTriangle className="h-4 w-4" /> Evite</p><p className="mt-1">{stage.avoid}</p></div>

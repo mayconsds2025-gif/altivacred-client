@@ -232,7 +232,7 @@ const buy = () => {
   ];
 
   const marqueeItems = [
-    "Você consegue fazer algo crescer",
+    "Sua primeira colheita começa aqui",
     "Plante",
     "Cuide",
     "Colha",
@@ -268,7 +268,7 @@ const buy = () => {
 
       {/* Barra superior */}
       <div className="bg-[#173D2B] px-4 py-2.5 text-center text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#F8F4E9]/90 sm:text-xs">
-        Sua primeira colheita <span className="mx-3 text-[#C96A3B]">✳</span> começa aqui
+        Plante <span className="mx-3 text-[#C96A3B]">✳</span> Cuide <span className="mx-3 text-[#C96A3B]">✳</span> Colha
       </div>
 
       {/* Header */}
@@ -353,7 +353,7 @@ const buy = () => {
               </Reveal>
               <Reveal delay={80}>
                 <h1 className="mc-display text-[3rem] font-light leading-[0.98] tracking-[-0.035em] text-[#173D2B] sm:text-6xl lg:text-[4.9rem]">
-                  Você consegue fazer algo <span className="italic text-[#C96A3B]">crescer.</span>
+                  Sua primeira colheita <span className="italic text-[#C96A3B]">começa aqui.</span>
                 </h1>
               </Reveal>
               <Reveal delay={160}>
@@ -741,7 +741,7 @@ const buy = () => {
                 <div className="px-7 py-16 sm:px-16 sm:py-20">
                   <Sparkles className="h-7 w-7 text-[#D98A60]" />
                   <h2 className="mc-display mt-6 text-4xl font-light leading-[1.03] tracking-[-0.03em] sm:text-6xl">
-                    O que você vai fazer <span className="italic text-[#D98A60]">crescer?</span>
+                    O que você vai <span className="italic text-[#D98A60]">colher primeiro?</span>
                   </h2>
                   <p className="mt-6 max-w-md leading-8 text-white/70">
                     Plantou? Mostre para a gente. Sua planta também faz parte da história da ManjeriCo.
@@ -766,7 +766,7 @@ const buy = () => {
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <BrandMark light />
-            <p className="mc-display mt-6 max-w-xs text-xl italic text-white/70">Você consegue fazer algo crescer.</p>
+            <p className="mc-display mt-6 max-w-xs text-xl italic text-white/70">Sua primeira colheita começa aqui.</p>
           </div>
           <div>
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#D98A60]">Explorar</p>
