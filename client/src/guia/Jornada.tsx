@@ -13,7 +13,7 @@ export default function Jornada() {
   const [playing, setPlaying] = useState(false);
   const p = plants[plant];
   const max = p.stages[p.stages.length - 1].from + 20;
-  const index = p.stages.reduce((found, s, i) => (day >= s.from ? i : found), 0);
+  const index = p.stages.reduce((found, s, i) => ((s.from <= 1 ? day > s.from : day >= s.from) ? i : found), 0);
   const stage = p.stages[index];
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function Jornada() {
         <ol className="flex gap-1.5" aria-label="Etapas">
           {p.stages.map((s, i) => (
             <li key={s.title} className="flex-1">
-              <button aria-label={s.title} aria-current={i === index} onClick={() => { setPlaying(false); setDay(Math.max(1, s.from)); }} className="block w-full py-3">
+              <button aria-label={s.title} aria-current={i === index} onClick={() => { setPlaying(false); setDay(s.from <= 1 ? s.from + 1 : s.from); }} className="block w-full py-3">
                 <span className={`block h-1.5 rounded-full transition ${i <= index ? "bg-[#C96A3B]" : "bg-[#173D2B]/15"}`} />
               </button>
             </li>
