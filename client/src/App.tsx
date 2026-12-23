@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import logo from "./assets/Logotipo.png";
-import hero from "./assets/hero.png";
-import hero2 from "./assets/hero2.png";
+import logo from "./assets/Logotipo.webp";
+import hero from "./assets/hero.webp";
+import hero2 from "./assets/hero2.webp";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,6 +20,10 @@ import {
   Truck,
   X,
 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import Jornada from "./guia/Jornada";
+import Descubra from "./guia/Descubra";
+import NaMesa from "./guia/NaMesa";
 
 /**
  * ManjeriCo — página institucional da marca (sem preço; a venda acontece nos marketplaces)
@@ -192,6 +196,12 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = "ManjeriCo | Sua primeira colheita começa aqui";
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -226,6 +236,7 @@ const buy = () => {
   const navItems = [
     { label: "A marca", id: "sobre" },
     { label: "O ciclo", id: "como-funciona" },
+    { label: "Do dia 1 à colheita", id: "jornada" },
     { label: "O kit", id: "o-kit" },
     { label: "Comunidade", id: "comunidade" },
     { label: "Dúvidas", id: "duvidas" },
@@ -296,7 +307,7 @@ const buy = () => {
             <a href="/receitas" className="text-sm font-medium text-[#173D2B]/75 transition hover:text-[#173D2B]">Receitas</a>
           </nav>
           <div className="hidden lg:block">
-            <PrimaryButton onClick={() => window.location.assign("/guias")} className="!px-6 !py-3">
+            <PrimaryButton onClick={() => navigate("/guias")} className="!px-6 !py-3">
               Meu guia
             </PrimaryButton>
           </div>
@@ -327,9 +338,12 @@ const buy = () => {
               <a href="/guias" className="mc-display border-b border-[#173D2B]/10 py-4 text-left text-xl text-[#173D2B]">
                 Guias de cultivo
               </a>
+              <a href="/receitas" className="mc-display border-b border-[#173D2B]/10 py-4 text-left text-xl text-[#173D2B]">
+                Receitas
+              </a>
               <PrimaryButton
                 onClick={() => {
-                  window.location.assign("/guias");
+                  navigate("/guias");
                 }}
                 className="mt-5"
               >
@@ -363,7 +377,7 @@ const buy = () => {
               </Reveal>
               <Reveal delay={240}>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <PrimaryButton onClick={() => window.location.assign("/guias")}>Abrir meu guia</PrimaryButton>
+                  <PrimaryButton onClick={() => navigate("/guias")}>Abrir meu guia</PrimaryButton>
                   <button
                     onClick={() => scrollToSection("sobre")}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-[#173D2B]/20 px-8 py-4 text-sm font-semibold text-[#173D2B] transition hover:border-[#173D2B]/50 hover:bg-white/60"
@@ -472,7 +486,7 @@ const buy = () => {
                   E quando alguma coisa cresce pelas suas mãos, a próxima fica mais fácil.
                 </p>
                 <button
-                  onClick={() => window.location.assign("/guias")}
+                  onClick={() => navigate("/guias")}
                   className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] underline decoration-[#C96A3B] decoration-2 underline-offset-8 transition hover:text-[#C96A3B]"
                 >
                   Ver os guias <ArrowRight className="h-4 w-4" />
@@ -480,6 +494,20 @@ const buy = () => {
               </div>
             </Reveal>
           </div>
+        </section>
+
+        {/* ===== JORNADA INTERATIVA ===== */}
+        <section id="jornada" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
+          <Reveal>
+            <div className="mb-10 max-w-2xl">
+              <SectionLabel>Do dia 1 à colheita</SectionLabel>
+              <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
+                Veja sua planta <span className="italic text-[#C96A3B]">crescer.</span>
+              </h2>
+              <p className="mt-5 leading-8 text-[#526354]">Escolha a semente e arraste os dias. Os prazos são aproximados e mudam com a luz e o clima.</p>
+            </div>
+          </Reveal>
+          <Jornada />
         </section>
 
         {/* ===== COMO FUNCIONA ===== */}
@@ -547,6 +575,33 @@ const buy = () => {
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.26em] text-[#526354]">ManjeriCo</p>
             </div>
           </Reveal>
+        </section>
+
+        {/* ===== TESTE ===== */}
+        <section id="teste" className="bg-[#E8EDE4] px-5 py-20 sm:px-8 lg:py-28">
+          <Reveal>
+            <div className="mb-10 text-center">
+              <SectionLabel>Teste rápido</SectionLabel>
+              <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
+                Qual semente <span className="italic text-[#C96A3B]">combina com você?</span>
+              </h2>
+            </div>
+          </Reveal>
+          <Descubra />
+        </section>
+
+        {/* ===== NA MESA ===== */}
+        <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-28">
+          <Reveal>
+            <SectionLabel>Na mesa</SectionLabel>
+            <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
+              O sabor do que <span className="italic text-[#C96A3B]">você plantou.</span>
+            </h2>
+            <Link to="/receitas" className="mb-8 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] underline decoration-[#C96A3B] decoration-2 underline-offset-8">
+              Todas as receitas <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <NaMesa />
         </section>
 
         {/* ===== O KIT ===== */}
@@ -772,7 +827,10 @@ const buy = () => {
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#D98A60]">Explorar</p>
             <ul className="mt-5 space-y-3 text-sm text-white/75">
               <li>
-                <a href="/guias" className="transition hover:text-white">Guias de cultivo</a>
+                <Link to="/guias" className="transition hover:text-white">Guias de cultivo</Link>
+              </li>
+              <li>
+                <Link to="/receitas" className="transition hover:text-white">Receitas</Link>
               </li>
               {navItems.map((item) => (
                 <li key={item.id}>
