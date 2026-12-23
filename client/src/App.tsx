@@ -15,7 +15,6 @@ import {
   Leaf,
   Menu,
   Package,
-  ShieldCheck,
   Sparkles,
   Sprout,
   Sun,
@@ -24,56 +23,29 @@ import {
 } from "lucide-react";
 
 /**
- * ManjeriCo — landing page premium
+ * ManjeriCo — página institucional da marca (sem preço; a venda acontece nos marketplaces)
  * Stack: React + TypeScript + Tailwind CSS + lucide-react
- *
- * Antes de publicar:
- * 1. Troque MERCADO_LIVRE_URL e INSTAGRAM_URL pelos links reais.
- * 2. Confirme preço, composição do kit, prazo/frete e políticas no anúncio.
- * 3. Mantenha em ./assets: Logotipo.png, hero.png e hero2.png (versão presente).
- * 4. Tipografia: Fraunces (títulos) + Inter (texto), carregadas via @import em <FontStyles />.
- *    Se preferir, mova o @import para o index.html / index.css.
  */
 
 const MERCADO_LIVRE_URL = "https://www.mercadolivre.com.br/kit-jardinagem-iniciante-com-vasos-e-ferramentas/up/MLBU5565398724";
 const INSTAGRAM_URL = "https://www.instagram.com/manjerico.oficial";
-const PRICE = "R$ 29,00";
 
 const faqs = [
   {
-    question: "O kit é indicado para quem nunca plantou?",
-    answer:
-      "Sim. O Kit Iniciante foi pensado para facilitar os primeiros passos na jardinagem. Você recebe os materiais descritos na página e pode seguir as orientações de plantio adequadas às sementes incluídas.",
+    question: "Nunca plantei nada. Vou conseguir?",
+    answer: "Sim, a ManjeriCo foi pensada para quem está começando. O guia de cultivo acompanha você passo a passo, e mostra o que fazer se algo der errado.",
   },
   {
-    question: "O que vem no kit?",
-    answer:
-      "O kit inclui um vaso de aproximadamente 13 × 11 cm, Substrato para Hortaliças, três ferramentas de jardinagem e sachês de sementes. Confira as fotos e a descrição do anúncio para confirmar a composição vigente.",
-  },
-  {
-    question: "Preciso comprar mais alguma coisa?",
-    answer:
-      "Os principais materiais de cultivo estão reunidos no kit. Dependendo das sementes e das condições de cultivo, você pode precisar de água, luz adequada e cuidados complementares.",
-  },
-  {
-    question: "Posso dar o kit de presente?",
-    answer:
-      "Pode, e é uma ótima escolha: o kit reúne tudo que a pessoa precisa para começar, sem exigir experiência prévia. Para presentear, basta indicar o endereço de quem vai receber durante a compra no Mercado Livre. Confira no anúncio os detalhes da apresentação.",
+    question: "O que vem no Kit Iniciante?",
+    answer: "Um vaso de aproximadamente 13 × 11 cm, substrato para hortaliças, três ferramentas de jardinagem e sementes de manjericão ou pimenta malagueta, à sua escolha.",
   },
   {
     question: "Funciona em apartamento?",
-    answer:
-      "Em geral, o cultivo em vaso é uma ótima opção para espaços pequenos. O ideal é escolher um ponto com a luminosidade indicada para as sementes do seu kit, como uma janela ou varanda.",
+    answer: "Em geral, sim. Escolha um lugar bem claro, como uma janela ou varanda. Quanto mais sol, melhor para a malagueta.",
   },
   {
-    question: "Como acompanho a entrega?",
-    answer:
-      "Ao comprar pelo Mercado Livre, consulte o prazo estimado, as opções de frete e o acompanhamento do pedido diretamente na plataforma.",
-  },
-  {
-    question: "Onde compro com segurança?",
-    answer:
-      "A compra é feita no Mercado Livre, com as condições, formas de pagamento e proteções da própria plataforma. Confira os detalhes no anúncio antes de finalizar.",
+    question: "Onde encontro os kits?",
+    answer: "Nos marketplaces. Hoje você encontra o Kit Iniciante no Mercado Livre, com pagamento e entrega pela própria plataforma.",
   },
 ];
 
@@ -220,7 +192,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [showSticky, setShowSticky] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -228,7 +199,6 @@ export default function App() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(y > 24);
-      setShowSticky(y > 640);
       setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
     };
     onScroll();
@@ -255,39 +225,31 @@ const buy = () => {
 
 
   const navItems = [
+    { label: "A marca", id: "sobre" },
+    { label: "O ciclo", id: "como-funciona" },
     { label: "O kit", id: "o-kit" },
-    { label: "Como funciona", id: "como-funciona" },
-    { label: "Presentear", id: "presente" },
-    { label: "Sobre", id: "sobre" },
     { label: "Dúvidas", id: "duvidas" },
   ];
 
   const marqueeItems = [
-    "Jardinagem para iniciantes",
-    "Tudo reunido em um só kit",
-    "Ótimo para presentear",
-    "Cultive bons momentos",
-    "Um novo hobby, no seu ritmo",
-  ];
-
-  const specs = [
-    { value: "13 × 11", unit: "cm", label: "Vaso incluso" },
-    { value: "Substrato", unit: "litro", label: "para Hortaliças" },
-    { value: "3", unit: "itens", label: "Ferramentas de jardinagem" },
-    { value: "+", unit: "", label: "Sachês de sementes" },
+    "Você consegue fazer algo crescer",
+    "Plante",
+    "Cuide",
+    "Colha",
+    "Compartilhe",
   ];
 
   const kitItems = [
-    { icon: Sprout, tone: "bg-[#E8EDE4]", iconColor: "text-[#47734C]", title: "Sachês de sementes", text: "O ponto de partida do seu cultivo.", tag: "01" },
+    { icon: Sprout, tone: "bg-[#E8EDE4]", iconColor: "text-[#47734C]", title: "Sementes", text: "Manjericão ou pimenta malagueta, você escolhe.", tag: "01" },
     { icon: Package, tone: "bg-[#F0E1D4]", iconColor: "text-[#C96A3B]", title: "Substrato para Hortaliças", text: "A base certa para o plantio.", tag: "02" },
     { icon: Leaf, tone: "bg-[#E5D7BE]", iconColor: "text-[#173D2B]", title: "Vaso 13 × 11 cm", text: "Espaço para a planta se desenvolver.", tag: "03" },
     { icon: Check, tone: "bg-[#DCE6D8]", iconColor: "text-[#47734C]", title: "3 ferramentas", text: "Praticidade em cada etapa do cuidado.", tag: "04" },
   ];
 
   const steps = [
-    { number: "01", icon: Package, title: "Prepare", text: "Organize os materiais e prepare o vaso para receber o substrato." },
-    { number: "02", icon: Sprout, title: "Plante", text: "Siga as orientações adequadas às sementes que acompanham o seu kit." },
-    { number: "03", icon: Droplets, title: "Cuide", text: "Observe a luz, a umidade e acompanhe o desenvolvimento da planta." },
+    { number: "01", icon: Sprout, title: "Plante", text: "Prepare o vaso e coloque suas primeiras sementes na terra." },
+    { number: "02", icon: Droplets, title: "Cuide", text: "Água, luz e paciência. Acompanhe o primeiro broto aparecer." },
+    { number: "03", icon: Leaf, title: "Colha", text: "Leve o que você cultivou para a sua mesa." },
   ];
 
   const audiences = [
@@ -313,7 +275,7 @@ const buy = () => {
 
       {/* Barra superior */}
       <div className="bg-[#173D2B] px-4 py-2.5 text-center text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#F8F4E9]/90 sm:text-xs">
-        Seu próximo hobby começa aqui <span className="mx-3 text-[#C96A3B]">✳</span> Cultive bons momentos
+        Sua primeira colheita <span className="mx-3 text-[#C96A3B]">✳</span> começa aqui
       </div>
 
       {/* Header */}
@@ -338,10 +300,11 @@ const buy = () => {
               </button>
             ))}
             <a href="/guias" className="text-sm font-medium text-[#173D2B]/75 transition hover:text-[#173D2B]">Guias</a>
+            <a href="/receitas" className="text-sm font-medium text-[#173D2B]/75 transition hover:text-[#173D2B]">Receitas</a>
           </nav>
           <div className="hidden lg:block">
-            <PrimaryButton onClick={buy} className="!px-6 !py-3">
-              Quero meu kit
+            <PrimaryButton onClick={() => window.location.assign("/guias")} className="!px-6 !py-3">
+              Meu guia
             </PrimaryButton>
           </div>
           <button
@@ -373,12 +336,11 @@ const buy = () => {
               </a>
               <PrimaryButton
                 onClick={() => {
-                  buy();
-                  setMenuOpen(false);
+                  window.location.assign("/guias");
                 }}
                 className="mt-5"
               >
-                Comprar kit
+                Abrir meu guia
               </PrimaryButton>
             </div>
           </div>
@@ -394,40 +356,27 @@ const buy = () => {
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[1.02fr_1fr] lg:gap-16 lg:pb-32 lg:pt-20">
             <div className="max-w-xl">
               <Reveal>
-                <SectionLabel>Kit de jardinagem para iniciantes</SectionLabel>
+                <SectionLabel>ManjeriCo</SectionLabel>
               </Reveal>
               <Reveal delay={80}>
                 <h1 className="mc-display text-[3rem] font-light leading-[0.98] tracking-[-0.035em] text-[#173D2B] sm:text-6xl lg:text-[4.9rem]">
-                  Seu próximo hobby <span className="italic text-[#C96A3B]">começa aqui.</span>
+                  Você consegue fazer algo <span className="italic text-[#C96A3B]">crescer.</span>
                 </h1>
               </Reveal>
               <Reveal delay={160}>
                 <p className="mt-7 max-w-lg text-base leading-8 text-[#526354] sm:text-lg">
-                  Um kit completo e acolhedor para você descobrir o prazer de cultivar. Vaso, substrato, ferramentas e sementes reunidos para trazer mais natureza à sua rotina, no seu ritmo.
+                  Da semente à colheita, a ManjeriCo acompanha quem está começando a própria horta, em casa ou no apartamento.
                 </p>
               </Reveal>
               <Reveal delay={240}>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <PrimaryButton onClick={buy}>Quero começar a plantar</PrimaryButton>
+                  <PrimaryButton onClick={() => window.location.assign("/guias")}>Abrir meu guia</PrimaryButton>
                   <button
-                    onClick={() => scrollToSection("o-kit")}
+                    onClick={() => scrollToSection("sobre")}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-[#173D2B]/20 px-8 py-4 text-sm font-semibold text-[#173D2B] transition hover:border-[#173D2B]/50 hover:bg-white/60"
                   >
-                    Conheça o kit
+                    Conheça a marca
                   </button>
-                </div>
-              </Reveal>
-              <Reveal delay={320}>
-                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 border-t border-[#173D2B]/10 pt-6">
-                  <div>
-                    <p className="mc-display text-3xl font-light text-[#173D2B]">{PRICE}</p>
-                    <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-[#526354]">Preço anunciado</p>
-                  </div>
-                  <div className="hidden h-10 w-px bg-[#173D2B]/15 sm:block" />
-                  <ul className="space-y-1.5 text-sm text-[#526354]">
-                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#C96A3B]" /> Para iniciantes</li>
-                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#C96A3B]" /> Ótimo para presentear</li>
-                  </ul>
                 </div>
               </Reveal>
             </div>
@@ -454,7 +403,7 @@ const buy = () => {
                     </defs>
                     <circle cx="60" cy="60" r="58" fill="#173D2B" />
                     <text fill="#F8F4E9" fontSize="9.5" letterSpacing="3.2" fontWeight="600">
-                      <textPath href="#mc-circle">CULTIVE UM NOVO HOBBY ✳ CULTIVE UM NOVO HOBBY ✳</textPath>
+                      <textPath href="#mc-circle">SUA PRIMEIRA COLHEITA ✳ COMEÇA AQUI ✳ MANJERICO ✳</textPath>
                     </text>
                   </svg>
                   <Sprout className="absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 text-[#D98A60]" />
@@ -494,101 +443,65 @@ const buy = () => {
           </div>
         </section>
 
-        {/* ===== ESPECIFICAÇÕES ===== */}
-        <section className="bg-white/60">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4 md:divide-x md:divide-[#173D2B]/10">
-            {specs.map((s, i) => (
-              <Reveal key={s.label} delay={i * 80}>
-                <div className="px-2 text-center md:px-8">
-                  <p className="mc-display text-4xl font-light text-[#173D2B] sm:text-5xl">
-                    {s.value}
-                    {s.unit && <span className="ml-1.5 text-base italic text-[#C96A3B] sm:text-lg">{s.unit}</span>}
-                  </p>
-                  <p className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#526354]">{s.label}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        {/* ===== ATALHOS ===== */}
+        <section className="mx-auto grid max-w-7xl gap-4 px-5 py-16 sm:px-8 md:grid-cols-3">
+          {[
+            { href: "/guias", icon: Sprout, title: "Guias de cultivo", text: "Passo a passo do seu kit." },
+            { href: "/receitas", icon: Leaf, title: "Receitas", text: "Do vaso para a mesa." },
+            { href: INSTAGRAM_URL, icon: Instagram, title: "Comunidade", text: "Mostre o que está crescendo." },
+          ].map(({ href, icon: Icon, title, text }, i) => (
+            <Reveal key={title} delay={i * 90}>
+              <a href={href} className="flex h-full items-center gap-4 rounded-[1.75rem] bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+                <Icon className="h-7 w-7 shrink-0 text-[#47734C]" />
+                <span className="flex-1">
+                  <span className="mc-display block text-2xl text-[#173D2B]">{title}</span>
+                  <span className="text-sm text-[#526354]">{text}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 text-[#C96A3B]" />
+              </a>
+            </Reveal>
+          ))}
         </section>
 
-        {/* ===== O KIT ===== */}
-        <section id="o-kit" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-36">
-          <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-            <div className="lg:sticky lg:top-32">
-              <Reveal>
-                <SectionLabel>O kit iniciante</SectionLabel>
-                <h2 className="mc-display text-4xl font-light leading-[1.03] tracking-[-0.03em] text-[#173D2B] sm:text-5xl lg:text-[3.6rem]">
-                  Tudo para dar o <span className="italic text-[#C96A3B]">primeiro passo.</span>
-                </h2>
-                <p className="mt-6 max-w-md leading-8 text-[#526354]">
-                  Você não precisa saber tudo sobre jardinagem para começar. A ManjeriCo reúne os materiais essenciais em uma experiência simples, para que você aprenda fazendo.
-                </p>
-              </Reveal>
-
-              <Reveal delay={120}>
-                <div className="mc-grain relative mt-9 overflow-hidden rounded-[1.75rem] bg-[#173D2B] p-7 text-[#F8F4E9] sm:p-9">
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#D98A60]">Preço anunciado</p>
-                  <p className="mc-display mt-2 text-5xl font-light">{PRICE}</p>
-                  <p className="mt-2 text-xs leading-5 text-white/60">Confirme o valor, o frete e o prazo diretamente no Mercado Livre.</p>
-                  <PrimaryButton onClick={buy} tone="terracotta" className="relative mt-6 w-full sm:w-auto">
-                    Ver produto no Mercado Livre
-                  </PrimaryButton>
-                </div>
-              </Reveal>
-            </div>
-
-            <div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {kitItems.map(({ icon: Icon, tone, iconColor, title, text, tag }, i) => (
-                  <Reveal key={title} delay={i * 90}>
-                    <div
-                      className={`group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-[1.75rem] ${tone} p-7 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_44px_-26px_rgba(23,61,43,0.5)]`}
-                    >
-                      <span className="mc-display absolute right-6 top-5 text-5xl font-light italic text-[#173D2B]/10">{tag}</span>
-                      <span className="grid h-12 w-12 place-items-center rounded-full bg-[#F8F4E9]/85">
-                        <Icon className={`h-5 w-5 ${iconColor}`} />
-                      </span>
-                      <div>
-                        <p className="mc-display text-2xl text-[#173D2B]">{title}</p>
-                        <p className="mt-1.5 text-sm leading-6 text-[#526354]">{text}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-              <Reveal delay={200}>
-                <p className="mt-6 rounded-2xl border border-[#173D2B]/10 bg-white/60 px-5 py-4 text-xs leading-6 text-[#526354]">
-                  Composição conforme descrição do anúncio. Confira fotos e detalhes no Mercado Livre para confirmar o que está incluído na versão vigente.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== PARA QUEM É ===== */}
-        <section className="bg-[#E8EDE4] px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+        {/* ===== SOBRE ===== */}
+        <section id="sobre" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-36">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
             <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <SectionLabel>Para quem é</SectionLabel>
-                <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
-                  Feito para quem quer <span className="italic text-[#C96A3B]">começar.</span>
+              <div>
+                <SectionLabel>Sobre a ManjeriCo</SectionLabel>
+                <h2 className="mc-display text-4xl font-light leading-[1.03] tracking-[-0.03em] text-[#173D2B] sm:text-5xl lg:text-[3.6rem]">
+                  Começar uma horta <span className="italic text-[#C96A3B]">pode ser simples.</span>
                 </h2>
+                <p className="mt-6 leading-8 text-[#526354]">
+                  A ManjeriCo nasceu para quem quer ter a primeira planta e não sabe por onde começar. Reunimos o necessário e acompanhamos o caminho, da semente à colheita.
+                </p>
+                <p className="mt-4 leading-8 text-[#526354]">
+                  E quando alguma coisa cresce pelas suas mãos, a próxima fica mais fácil.
+                </p>
+                <button
+                  onClick={() => window.location.assign("/guias")}
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] underline decoration-[#C96A3B] decoration-2 underline-offset-8 transition hover:text-[#C96A3B]"
+                >
+                  Ver os guias <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </Reveal>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {audiences.map(({ icon: Icon, title, text }, i) => (
-                <Reveal key={title} delay={i * 90}>
-                  <div className="h-full rounded-[1.75rem] bg-[#F8F4E9] p-8 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_44px_-28px_rgba(23,61,43,0.5)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-[#E8EDE4]">
-                      <Icon className="h-5 w-5 text-[#173D2B]" />
-                    </span>
-                    <h3 className="mc-display mt-8 text-2xl leading-tight text-[#173D2B]">{title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-[#526354]">{text}</p>
+            <Reveal delay={120}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { icon: Sprout, title: "Acessível", text: "Um começo simples, sem barreiras." },
+                  { icon: Heart, title: "Acolhedora", text: "Pensada para quem está aprendendo." },
+                  { icon: Leaf, title: "Natural", text: "Mais verde e calma na rotina." },
+                  { icon: Sun, title: "Companheira", text: "O guia segue com você depois da caixa." },
+                ].map(({ icon: Icon, title, text }) => (
+                  <div key={title} className="rounded-[1.75rem] border border-[#173D2B]/10 bg-white/70 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <Icon className="h-6 w-6 text-[#C96A3B]" />
+                    <p className="mc-display mt-6 text-2xl text-[#173D2B]">{title}</p>
+                    <p className="mt-1.5 text-sm leading-6 text-[#526354]">{text}</p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -599,12 +512,12 @@ const buy = () => {
           <div className="relative mx-auto max-w-7xl">
             <Reveal>
               <div className="max-w-2xl">
-                <SectionLabel light>Sem complicação</SectionLabel>
+                <SectionLabel light>O ciclo ManjeriCo</SectionLabel>
                 <h2 className="mc-display text-4xl font-light leading-[1.03] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
-                  Três passos para começar a <span className="italic text-[#D98A60]">cultivar.</span>
+                  Plante, cuide e <span className="italic text-[#D98A60]">colha.</span>
                 </h2>
                 <p className="mt-6 max-w-xl leading-8 text-white/70">
-                  A jardinagem se aprende aos poucos. Comece com o que você tem, siga as orientações das sementes e aproveite o processo.
+                  A jardinagem se aprende aos poucos. Cada etapa é uma pequena conquista.
                 </p>
               </div>
             </Reveal>
@@ -642,6 +555,64 @@ const buy = () => {
                 ))}
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* ===== CITAÇÃO ===== */}
+        <section className="bg-[#E8EDE4] px-5 py-24 sm:px-8 lg:py-32">
+          <Reveal>
+            <div className="mx-auto max-w-4xl text-center">
+              <Leaf className="mx-auto h-6 w-6 text-[#C96A3B]" />
+              <p className="mc-display mt-8 text-3xl font-light italic leading-[1.2] text-[#173D2B] sm:text-5xl lg:text-6xl">
+                “Cultivar é abrir espaço para algo novo crescer.”
+              </p>
+              <div className="mx-auto mt-8 h-px w-16 bg-[#C96A3B]" />
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.26em] text-[#526354]">ManjeriCo</p>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ===== O KIT ===== */}
+        <section id="o-kit" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-36">
+          <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <div className="lg:sticky lg:top-32">
+              <Reveal>
+                <SectionLabel>O kit iniciante</SectionLabel>
+                <h2 className="mc-display text-4xl font-light leading-[1.03] tracking-[-0.03em] text-[#173D2B] sm:text-5xl lg:text-[3.6rem]">
+                  Tudo para dar o <span className="italic text-[#C96A3B]">primeiro passo.</span>
+                </h2>
+                <p className="mt-6 max-w-md leading-8 text-[#526354]">
+                  Você não precisa saber tudo sobre jardinagem para começar. A ManjeriCo reúne os materiais essenciais em uma experiência simples, para que você aprenda fazendo.
+                </p>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <PrimaryButton onClick={buy} tone="forest" className="mt-9">
+                  Onde encontrar
+                </PrimaryButton>
+              </Reveal>
+            </div>
+
+            <div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {kitItems.map(({ icon: Icon, tone, iconColor, title, text, tag }, i) => (
+                  <Reveal key={title} delay={i * 90}>
+                    <div
+                      className={`group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-[1.75rem] ${tone} p-7 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_44px_-26px_rgba(23,61,43,0.5)]`}
+                    >
+                      <span className="mc-display absolute right-6 top-5 text-5xl font-light italic text-[#173D2B]/10">{tag}</span>
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-[#F8F4E9]/85">
+                        <Icon className={`h-5 w-5 ${iconColor}`} />
+                      </span>
+                      <div>
+                        <p className="mc-display text-2xl text-[#173D2B]">{title}</p>
+                        <p className="mt-1.5 text-sm leading-6 text-[#526354]">{text}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -694,28 +665,9 @@ const buy = () => {
                   </div>
                 </Reveal>
 
-                <Reveal delay={180}>
-                  <ol className="mt-9 space-y-5">
-                    {[
-                      { n: "1", t: "Escolha o kit", d: "Confira o anúncio no Mercado Livre." },
-                      { n: "2", t: "Envie para quem vai receber", d: "Indique o endereço da pessoa durante a compra." },
-                      { n: "3", t: "Deixe o resto com ela", d: "É só abrir, plantar e acompanhar o crescimento." },
-                    ].map((s) => (
-                      <li key={s.n} className="flex items-start gap-4">
-                        <span className="mc-display grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#173D2B] text-lg italic text-[#F8F4E9]">{s.n}</span>
-                        <div>
-                          <p className="font-semibold text-[#173D2B]">{s.t}</p>
-                          <p className="mt-0.5 text-sm leading-6 text-[#526354]">{s.d}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </Reveal>
-
                 <Reveal delay={260}>
                   <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <PrimaryButton onClick={buy} tone="forest">Escolher o presente</PrimaryButton>
-                    <p className="text-xs leading-5 text-[#526354]">Confirme no anúncio os detalhes<br className="hidden sm:block" /> da apresentação e da entrega.</p>
+                    <PrimaryButton onClick={buy} tone="forest">Onde encontrar</PrimaryButton>
                   </div>
                 </Reveal>
               </div>
@@ -723,59 +675,30 @@ const buy = () => {
           </div>
         </section>
 
-        {/* ===== CITAÇÃO ===== */}
+        {/* ===== PARA QUEM É ===== */}
         <section className="bg-[#E8EDE4] px-5 py-24 sm:px-8 lg:py-32">
-          <Reveal>
-            <div className="mx-auto max-w-4xl text-center">
-              <Leaf className="mx-auto h-6 w-6 text-[#C96A3B]" />
-              <p className="mc-display mt-8 text-3xl font-light italic leading-[1.2] text-[#173D2B] sm:text-5xl lg:text-6xl">
-                “Cultivar é abrir espaço para algo novo crescer.”
-              </p>
-              <div className="mx-auto mt-8 h-px w-16 bg-[#C96A3B]" />
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.26em] text-[#526354]">ManjeriCo</p>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ===== SOBRE ===== */}
-        <section id="sobre" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-36">
-          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <div className="mx-auto max-w-7xl">
             <Reveal>
-              <div>
-                <SectionLabel>Sobre a ManjeriCo</SectionLabel>
-                <h2 className="mc-display text-4xl font-light leading-[1.03] tracking-[-0.03em] text-[#173D2B] sm:text-5xl lg:text-[3.6rem]">
-                  Mais natureza no seu <span className="italic text-[#C96A3B]">dia a dia.</span>
+              <div className="mx-auto max-w-2xl text-center">
+                <SectionLabel>Para quem é</SectionLabel>
+                <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
+                  Feito para quem quer <span className="italic text-[#C96A3B]">começar.</span>
                 </h2>
-                <p className="mt-6 leading-8 text-[#526354]">
-                  A ManjeriCo acredita que começar algo novo pode ser simples. Criamos uma forma acessível e acolhedora de se aproximar das plantas, aprender no próprio ritmo e descobrir o prazer de cuidar de algo vivo.
-                </p>
-                <p className="mt-4 leading-8 text-[#526354]">
-                  Também acreditamos que experiências são presentes especiais, e que um novo hobby pode ser um ótimo começo.
-                </p>
-                <button
-                  onClick={buy}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] underline decoration-[#C96A3B] decoration-2 underline-offset-8 transition hover:text-[#C96A3B]"
-                >
-                  Comece com o kit <ArrowRight className="h-4 w-4" />
-                </button>
               </div>
             </Reveal>
-            <Reveal delay={120}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  { icon: Sprout, title: "Acessível", text: "Um começo simples, sem barreiras." },
-                  { icon: Heart, title: "Acolhedora", text: "Pensada para quem está aprendendo." },
-                  { icon: Leaf, title: "Natural", text: "Mais verde e calma na rotina." },
-                  { icon: ShieldCheck, title: "Transparente", text: "Informações claras no anúncio." },
-                ].map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="rounded-[1.75rem] border border-[#173D2B]/10 bg-white/70 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <Icon className="h-6 w-6 text-[#C96A3B]" />
-                    <p className="mc-display mt-6 text-2xl text-[#173D2B]">{title}</p>
-                    <p className="mt-1.5 text-sm leading-6 text-[#526354]">{text}</p>
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {audiences.map(({ icon: Icon, title, text }, i) => (
+                <Reveal key={title} delay={i * 90}>
+                  <div className="h-full rounded-[1.75rem] bg-[#F8F4E9] p-8 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_44px_-28px_rgba(23,61,43,0.5)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-[#E8EDE4]">
+                      <Icon className="h-5 w-5 text-[#173D2B]" />
+                    </span>
+                    <h3 className="mc-display mt-8 text-2xl leading-tight text-[#173D2B]">{title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-[#526354]">{text}</p>
                   </div>
-                ))}
-              </div>
-            </Reveal>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -789,11 +712,8 @@ const buy = () => {
                   Antes de <span className="italic text-[#C96A3B]">começar.</span>
                 </h2>
                 <p className="mt-5 max-w-sm text-sm leading-7 text-[#526354]">
-                  Reunimos as respostas para as perguntas mais comuns. Para detalhes de pagamento, frete e prazo, consulte o anúncio.
+                  Reunimos as respostas para as perguntas mais comuns.
                 </p>
-                <button onClick={buy} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#173D2B] underline decoration-[#C96A3B] decoration-2 underline-offset-8 transition hover:text-[#C96A3B]">
-                  Ver anúncio <ArrowUpRight className="h-4 w-4" />
-                </button>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -839,16 +759,13 @@ const buy = () => {
                 <div className="px-7 py-16 sm:px-16 sm:py-20">
                   <Sparkles className="h-7 w-7 text-[#D98A60]" />
                   <h2 className="mc-display mt-6 text-4xl font-light leading-[1.03] tracking-[-0.03em] sm:text-6xl">
-                    Pronto para <span className="italic text-[#D98A60]">plantar</span> o primeiro passo?
+                    O que você vai fazer <span className="italic text-[#D98A60]">crescer?</span>
                   </h2>
                   <p className="mt-6 max-w-md leading-8 text-white/70">
-                    O Kit Iniciante ManjeriCo está disponível no Mercado Livre. Confira o anúncio e comece o seu novo hobby, ou presenteie alguém especial.
+                    Plantou? Mostre para a gente. Sua planta também faz parte da história da ManjeriCo.
                   </p>
                   <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-                    <PrimaryButton onClick={buy} tone="terracotta">Comprar por {PRICE}</PrimaryButton>
-                    <button onClick={buy} className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 underline decoration-[#D98A60] decoration-2 underline-offset-8 transition hover:text-white">
-                      Ver anúncio <ArrowUpRight className="h-4 w-4" />
-                    </button>
+                    <PrimaryButton onClick={() => window.open(INSTAGRAM_URL, "_blank", "noopener,noreferrer")} tone="terracotta">Seguir no Instagram</PrimaryButton>
                   </div>
                 </div>
                 <div className="relative hidden h-full min-h-[26rem] lg:block">
@@ -859,6 +776,7 @@ const buy = () => {
             </div>
           </Reveal>
         </section>
+
       </main>
 
       {/* ===== FOOTER ===== */}
@@ -866,7 +784,7 @@ const buy = () => {
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <BrandMark light />
-            <p className="mc-display mt-6 max-w-xs text-xl italic text-white/70">Cultive um novo hobby.</p>
+            <p className="mc-display mt-6 max-w-xs text-xl italic text-white/70">Você consegue fazer algo crescer.</p>
           </div>
           <div>
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#D98A60]">Explorar</p>
@@ -893,32 +811,17 @@ const buy = () => {
               </li>
               <li>
                 <button onClick={buy} className="inline-flex items-center gap-2 transition hover:text-white">
-                  <Truck className="h-4 w-4" /> Comprar no Mercado Livre
+                  <Truck className="h-4 w-4" /> Onde encontrar
                 </button>
               </li>
             </ul>
           </div>
         </div>
         <div className="mx-auto mt-14 max-w-7xl border-t border-white/10 pt-6 text-xs leading-6 text-white/45">
-          © {new Date().getFullYear()} ManjeriCo. Todos os direitos reservados. Informações de preço, disponibilidade e entrega devem ser confirmadas no anúncio.
+          © {new Date().getFullYear()} ManjeriCo. Todos os direitos reservados. 
         </div>
       </footer>
 
-      {/* CTA fixo mobile (aparece após rolar o hero) */}
-      <div
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#173D2B]/10 bg-[#F8F4E9]/95 p-3 backdrop-blur transition-transform duration-300 md:hidden ${
-          showSticky ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <button onClick={buy} className="flex w-full items-center justify-between rounded-full bg-[#173D2B] px-6 py-4 text-sm font-semibold text-white">
-          <span>Comprar Kit Iniciante</span>
-          <span className="flex items-center gap-2">
-            {PRICE}
-            <ArrowRight className="h-4 w-4" />
-          </span>
-        </button>
-      </div>
-      <div className="h-20 md:hidden" />
     </div>
   );
 }
