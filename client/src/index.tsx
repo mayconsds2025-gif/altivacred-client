@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import App from "./App";
 import GuiasPage from "./guia/GuiasPage";
-import GuiaIniciante from "./guia/GuiaIniciante";
+import GuiaKit from "./guia/GuiaKit";
+import { kits } from "./guia/kits";
 import ReceitasPage from "./guia/ReceitasPage";
 import ReceitaPage from "./guia/ReceitaPage";
 import "./index.css";
@@ -17,7 +18,9 @@ root.render(
     <BrowserRouter>
       <Routes>
         <Route path="/guias" element={<GuiasPage />} />
-        <Route path="/guia/iniciante" element={<GuiaIniciante />} />
+        {Object.values(kits).map((kit) => (
+          <Route key={kit.id} path={`/guia/${kit.id}`} element={<GuiaKit key={kit.id} kit={kit} />} />
+        ))}
         <Route path="/receitas" element={<ReceitasPage />} />
         <Route path="/receitas/:slug" element={<ReceitaPage />} />
         <Route path="*" element={<App />} />

@@ -1,4 +1,7 @@
-export type Plant = "manjericao" | "malagueta";
+export type Plant = "manjericao" | "malagueta" | "coentro" | "salsinha" | "biquinho" | "jalapeno";
+
+// Só estas aparecem na página pública de receitas (os outros kits ainda não foram lançados).
+export const launched: Plant[] = ["manjericao", "malagueta"];
 
 export type Card = { title: string; text: string; why: string; scene: string };
 
@@ -155,6 +158,267 @@ export const plants: Record<Plant, {
       },
     ],
   },
+  coentro: {
+    name: 'Coentro', latin: 'Coriandrum sativum',
+    tagline: 'Rápido e cheio de personalidade. Vive pouco, então vale semear de novo para nunca faltar.',
+    level: 'Fácil', germination: '1 a 3 semanas', harvest: '6 a 8 semanas',
+    sun: '4 a 6 h por dia', water: 'Terra levemente úmida', climate: 'Prefere clima ameno',
+    stages: [
+      {
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Umedeça a terra', text: 'Regue devagar até ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 6 a 8 sementes e cubra com cerca de 1 centímetro.', why: 'O coentro não gosta de mudar de lugar: semeie já no vaso definitivo.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
+      },
+      {
+        title: 'Germinação', from: 1, when: 'Semanas 1 a 3',
+        intro: 'Cada bolinha do coentro guarda duas sementes. Elas acordam no próprio tempo.',
+        cards: [
+          { title: 'Toque na terra', text: 'Uma vez por dia, encoste o dedo na superfície.', why: 'O dedo diz mais que o calendário: cada casa seca em um ritmo.', scene: 'dedo' },
+          { title: 'Regue com delicadeza', text: 'Se secou, borrife ou regue em fio fino.', why: 'Jato forte abre buracos e afunda as sementes.', scene: 'agua' },
+          { title: 'Não transplante', text: 'Deixe cada muda onde nasceu.', why: 'A raiz principal é sensível e a planta costuma sofrer quando é mexida.', scene: 'semente' },
+        ],
+        expect: 'Folhinhas compridas e finas, bem diferentes das folhas de coentro.',
+        avoid: 'Arrancar as primeiras folhas achando que são mato.',
+      },
+      {
+        title: 'Mudinha', from: 21, when: 'Semanas 4 e 5',
+        intro: 'As folhas recortadas aparecem e o perfume também.',
+        cards: [
+          { title: 'Dê luz', text: 'Leve para onde bate o sol da manhã.', why: 'Com pouca luz os talos ficam finos e caem.', scene: 'sol' },
+          { title: 'Abra espaço', text: 'Corte rente à terra as mudas mais fracas e deixe 3 ou 4.', why: 'Cortar não mexe na raiz das vizinhas.', scene: 'desbaste' },
+          { title: 'Gire o vaso', text: 'A cada poucos dias, um quarto de volta.', why: 'Assim a planta cresce reta.', scene: 'gira' },
+        ],
+        expect: 'Folhas recortadas, já com cheiro de coentro.',
+        avoid: 'Deixar a terra secar por completo.',
+      },
+      {
+        title: 'Crescimento', from: 35, when: 'Semanas 6 e 7',
+        intro: 'A planta se enche. Calor e terra seca fazem o coentro querer florir cedo.',
+        cards: [
+          { title: 'Fuja do sol forte', text: 'Em dias muito quentes, proteja do sol da tarde.', why: 'No calor intenso o coentro floresce antes da hora e as folhas perdem sabor.', scene: 'sol' },
+          { title: 'Mantenha a umidade', text: 'Toque na terra e regue antes de secar fundo.', why: 'Falta de água também adianta a floração.', scene: 'dedo' },
+          { title: 'Olhe por baixo', text: 'Uma vez por semana, confira o verso das folhas.', why: 'No começo, bichinhos saem só com água.', scene: 'lupa' },
+        ],
+        expect: 'Várias hastes com folhas cheias.',
+        avoid: 'Esperar demais para começar a colher.',
+      },
+      {
+        title: 'Colheita', from: 45, when: 'A partir de 6 semanas',
+        intro: 'Colha de fora para dentro e aproveite logo: o ciclo é curto.',
+        cards: [
+          { title: 'Comece por fora', text: 'Corte os talos externos rente à base.', why: 'As folhas do centro continuam crescendo.', scene: 'tesoura' },
+          { title: 'Tire aos poucos', text: 'No máximo um terço por vez.', why: 'A planta precisa de folhas para se refazer.', scene: 'colheita' },
+          { title: 'Semeie de novo', text: 'Quando surgirem flores, plante uma nova leva.', why: 'Depois de florir, as folhas rareiam. Se deixar, você colhe sementes.', scene: 'flor' },
+        ],
+        expect: 'Algumas colheitas antes da floração.',
+        avoid: 'Contar com a mesma planta o ano todo.',
+      },
+    ],
+  },
+  salsinha: {
+    name: 'Salsinha', latin: 'Petroselinum crispum',
+    tagline: 'Discreta no começo e generosa depois. Uma vez estabelecida, rende por meses.',
+    level: 'Intermediário', germination: '2 a 5 semanas', harvest: '2 a 3 meses',
+    sun: '4 a 6 h por dia', water: 'Terra sempre levemente úmida', climate: 'Prefere clima ameno',
+    stages: [
+      {
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Deixe de molho', text: 'Se quiser, deixe as sementes em água de um dia para o outro.', why: 'A casca é dura. O molho ajuda a semente a acordar.', scene: 'agua' },
+          { title: 'Umedeça a terra', text: 'Regue devagar até ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 6 a 8 sementes e cubra com meio centímetro.', why: 'Cobertura fina ajuda a manter a umidade sem dificultar o broto.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
+      },
+      {
+        title: 'Germinação', from: 1, when: 'Semanas 2 a 5',
+        intro: 'A salsinha é a mais lenta das três. Demora é o normal, não é erro.',
+        cards: [
+          { title: 'Toque na terra', text: 'Uma vez por dia, encoste o dedo na superfície.', why: 'O dedo diz mais que o calendário: cada casa seca em um ritmo.', scene: 'dedo' },
+          { title: 'Regue com delicadeza', text: 'Se secou, borrife ou regue em fio fino.', why: 'Jato forte abre buracos e afunda as sementes.', scene: 'agua' },
+          { title: 'Segure a ansiedade', text: 'Não revire a terra para procurar.', why: 'A primeira raiz é frágil e quebra fácil.', scene: 'semente' },
+        ],
+        expect: 'Duas folhinhas estreitas, antes das folhas recortadas.',
+        avoid: 'Desistir antes de cinco semanas.',
+      },
+      {
+        title: 'Mudinha', from: 36, when: '2º mês',
+        intro: 'As primeiras folhas de verdade aparecem.',
+        cards: [
+          { title: 'Dê luz', text: 'Leve para onde bate o sol da manhã.', why: 'Com pouca luz a planta estica e fica fraca.', scene: 'sol' },
+          { title: 'Abra espaço', text: 'Corte rente à terra as mudas mais fracas e deixe 3.', why: 'Menos plantas no vaso, hastes mais fortes.', scene: 'desbaste' },
+          { title: 'Regue na terra', text: 'Evite encharcar as folhas.', why: 'Folha molhada por muito tempo favorece fungos.', scene: 'agua' },
+        ],
+        expect: 'Folhas recortadas, em hastes separadas.',
+        avoid: 'Deixar a terra secar por completo.',
+      },
+      {
+        title: 'Crescimento', from: 60, when: '2º e 3º meses',
+        intro: 'A touceira se forma e começa a brotar pelo centro.',
+        cards: [
+          { title: 'Gire o vaso', text: 'A cada poucos dias, um quarto de volta.', why: 'Todos os lados recebem luz.', scene: 'gira' },
+          { title: 'Tire as amarelas', text: 'Corte folhas velhas na base.', why: 'A planta gasta energia com o que é novo.', scene: 'tesoura' },
+          { title: 'Olhe por baixo', text: 'Uma vez por semana, confira o verso.', why: 'No começo, bichinhos saem só com água.', scene: 'lupa' },
+        ],
+        expect: 'Muitas hastes e brotos novos no meio.',
+        avoid: 'Cortar o centro da planta.',
+      },
+      {
+        title: 'Colheita', from: 80, when: 'A partir de 3 meses',
+        intro: 'Colha sempre por fora e ela continua produzindo.',
+        cards: [
+          { title: 'Haste inteira', text: 'Corte as hastes externas perto da base.', why: 'Cortar só as folhas deixa talos que não brotam de novo.', scene: 'tesoura' },
+          { title: 'Deixe o miolo', text: 'Preserve os brotos do centro.', why: 'É dali que vem a próxima colheita.', scene: 'colheita' },
+          { title: 'Guarde fresca', text: 'Ponha as hastes em um copo com um pouco de água.', why: 'Duram mais na geladeira, cobertas de leve.', scene: 'agua' },
+        ],
+        expect: 'Novas hastes a cada colheita.',
+        avoid: 'Tirar mais de um terço de uma vez.',
+      },
+    ],
+  },
+  biquinho: {
+    name: 'Pimenta biquinho', latin: 'Capsicum chinense',
+    tagline: 'Pequena, perfumada e quase sem ardor. A queridinha dos petiscos.',
+    level: 'Intermediário', germination: '2 a 4 semanas', harvest: '4 a 5 meses',
+    sun: '6 h ou mais por dia', water: 'Regar quando a superfície secar', climate: 'Precisa de calor',
+    stages: [
+      {
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Umedeça a terra', text: 'Regue devagar até ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 3 a 5 sementes e cubra com cerca de meio centímetro.', why: 'Sementes pequenas têm pouca reserva. Se ficam fundas, não alcançam a superfície.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
+      },
+      {
+        title: 'Germinação', from: 1, when: 'Semanas 2 a 4',
+        intro: 'Pimentas demoram a acordar e gostam de calor. Paciência faz parte.',
+        cards: [
+          { title: 'Toque na terra', text: 'Uma vez por dia, encoste o dedo na superfície.', why: 'O dedo diz mais que o calendário: cada casa seca em um ritmo.', scene: 'dedo' },
+          { title: 'Regue com delicadeza', text: 'Se secou, borrife ou regue em fio fino.', why: 'Jato forte abre buracos e afunda as sementes.', scene: 'agua' },
+          { title: 'Calor ajuda', text: 'Deixe no canto mais quente e claro.', why: 'Quanto mais frio, mais demorada a germinação.', scene: 'sol' },
+        ],
+        expect: 'Um caule curvado rompendo a terra e duas folhinhas estreitas.',
+        avoid: 'Desistir antes do prazo.',
+      },
+      {
+        title: 'Mudinha', from: 30, when: 'Depois que nascer',
+        intro: 'A muda cresce devagar enquanto forma raízes. Sol é o principal alimento agora.',
+        cards: [
+          { title: 'Muito sol', text: 'Leve aos poucos para o lugar mais ensolarado.', why: 'A mudança gradual evita folhas queimadas.', scene: 'sol' },
+          { title: 'Fique com uma', text: 'Deixe a muda mais forte e corte as outras rente à terra.', why: 'Um vaso pequeno sustenta bem uma pimenteira.', scene: 'desbaste' },
+          { title: 'Regue na terra', text: 'Evite molhar as folhas.', why: 'Folha molhada por muito tempo favorece fungos.', scene: 'agua' },
+        ],
+        expect: 'Folhas lisas e pontudas, com caule cada vez mais firme.',
+        avoid: 'Pouca luz. O caule estica e a planta tomba.',
+      },
+      {
+        title: 'Crescimento e flores', from: 60, when: 'Antes dos frutos',
+        intro: 'A planta ganha forma de arbusto e começa a se preparar para dar frutos.',
+        cards: [
+          { title: 'Regue de olho na terra', text: 'Toque na terra todos os dias e regue quando secar.', why: 'O vaso do kit seca rápido, principalmente em dias quentes.', scene: 'dedo' },
+          { title: 'Ajude as flores', text: 'Toque de leve nas flores a cada poucos dias.', why: 'Isso ajuda o pólen a circular quando há pouco vento e poucos insetos.', scene: 'flor' },
+          { title: 'Dê apoio', text: 'Se o caule pesar, amarre sem apertar a um palito.', why: 'Galho carregado pode quebrar.', scene: 'apoio' },
+        ],
+        expect: 'Pequenas flores brancas. Depois delas vêm os frutos.',
+        avoid: 'Deixar a terra secar por completo.',
+      },
+      {
+        title: 'Colheita', from: 120, when: 'A partir do 4º ou 5º mês',
+        intro: 'O biquinho começa verde e vai ganhando cor.',
+        cards: [
+          { title: 'No ponto', text: 'Colha quando estiver com a cor final, firme e brilhante.', why: 'Vermelha ou amarela, conforme a variedade.', scene: 'fruto' },
+          { title: 'Corte o cabinho', text: 'Use tesoura em vez de puxar.', why: 'Puxar pode quebrar o galho inteiro.', scene: 'tesoura' },
+          { title: 'Lave as mãos', text: 'Lave as mãos depois de colher.', why: 'Mesmo suave, ela pode incomodar os olhos.', scene: 'maos' },
+        ],
+        expect: 'Com sol e cuidado, novas levas de frutos.',
+        avoid: 'Deixar frutos ao alcance de crianças e animais.',
+      },
+    ],
+  },
+  jalapeno: {
+    name: 'Pimenta jalapeño', latin: 'Capsicum annuum',
+    tagline: 'Carnuda e de ardor médio. Ótima para rechear e fatiar.',
+    level: 'Intermediário', germination: '1 a 3 semanas', harvest: '3 a 4 meses',
+    sun: '6 h ou mais por dia', water: 'Regar quando a superfície secar', climate: 'Precisa de calor',
+    stages: [
+      {
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Umedeça a terra', text: 'Regue devagar até ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 3 a 5 sementes e cubra com cerca de meio centímetro.', why: 'Sementes pequenas têm pouca reserva. Se ficam fundas, não alcançam a superfície.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
+      },
+      {
+        title: 'Germinação', from: 1, when: 'Semanas 1 a 3',
+        intro: 'Pimentas demoram a acordar e gostam de calor. Paciência faz parte.',
+        cards: [
+          { title: 'Toque na terra', text: 'Uma vez por dia, encoste o dedo na superfície.', why: 'O dedo diz mais que o calendário: cada casa seca em um ritmo.', scene: 'dedo' },
+          { title: 'Regue com delicadeza', text: 'Se secou, borrife ou regue em fio fino.', why: 'Jato forte abre buracos e afunda as sementes.', scene: 'agua' },
+          { title: 'Calor ajuda', text: 'Deixe no canto mais quente e claro.', why: 'Quanto mais frio, mais demorada a germinação.', scene: 'sol' },
+        ],
+        expect: 'Um caule curvado rompendo a terra e duas folhinhas estreitas.',
+        avoid: 'Desistir antes do prazo.',
+      },
+      {
+        title: 'Mudinha', from: 25, when: 'Depois que nascer',
+        intro: 'A muda cresce devagar enquanto forma raízes. Sol é o principal alimento agora.',
+        cards: [
+          { title: 'Muito sol', text: 'Leve aos poucos para o lugar mais ensolarado.', why: 'A mudança gradual evita folhas queimadas.', scene: 'sol' },
+          { title: 'Fique com uma', text: 'Deixe a muda mais forte e corte as outras rente à terra.', why: 'Um vaso pequeno sustenta bem uma pimenteira.', scene: 'desbaste' },
+          { title: 'Regue na terra', text: 'Evite molhar as folhas.', why: 'Folha molhada por muito tempo favorece fungos.', scene: 'agua' },
+        ],
+        expect: 'Folhas lisas e pontudas, com caule cada vez mais firme.',
+        avoid: 'Pouca luz. O caule estica e a planta tomba.',
+      },
+      {
+        title: 'Crescimento e flores', from: 50, when: 'Antes dos frutos',
+        intro: 'A planta ganha forma de arbusto e começa a se preparar para dar frutos.',
+        cards: [
+          { title: 'Regue de olho na terra', text: 'Toque na terra todos os dias e regue quando secar.', why: 'O vaso do kit seca rápido, principalmente em dias quentes.', scene: 'dedo' },
+          { title: 'Ajude as flores', text: 'Toque de leve nas flores a cada poucos dias.', why: 'Isso ajuda o pólen a circular quando há pouco vento e poucos insetos.', scene: 'flor' },
+          { title: 'Dê apoio', text: 'Se o caule pesar, amarre sem apertar a um palito.', why: 'Galho carregado pode quebrar.', scene: 'apoio' },
+        ],
+        expect: 'Pequenas flores brancas. Depois delas vêm os frutos.',
+        avoid: 'Deixar a terra secar por completo.',
+      },
+      {
+        title: 'Colheita', from: 100, when: 'A partir do 3º ou 4º mês',
+        intro: 'O jalapeño costuma ser colhido ainda verde.',
+        cards: [
+          { title: 'No ponto', text: 'Colha verde, firme e com cerca de 5 a 8 centímetros.', why: 'Pequenos riscos claros na casca são normais. Deixada no pé, ela fica vermelha.', scene: 'fruto' },
+          { title: 'Corte o cabinho', text: 'Use tesoura em vez de puxar.', why: 'Puxar pode quebrar o galho inteiro.', scene: 'tesoura' },
+          { title: 'Proteja as mãos', text: 'Lave logo depois e não toque nos olhos.', why: 'A ardência passa da pele para os olhos com facilidade. Luvas ajudam.', scene: 'maos' },
+        ],
+        expect: 'Com sol e cuidado, novas levas de frutos.',
+        avoid: 'Deixar frutos ao alcance de crianças e animais.',
+      },
+    ],
+  },
 };
 
 export const problems = [
@@ -199,4 +463,16 @@ export const recipes: Recipe[] = [
   { slug: "ovos-com-malagueta", first: true, plant: "malagueta", title: "Ovos mexidos com malagueta", summary: "Uma única pimenta já muda o café da manhã.", time: "10 min", level: "Fácil", serves: 2,
     ingredients: [[4, "ovos"], [1, "pimenta(s) malagueta"], [1, "colher(es) de sopa de manteiga"], [0, "Sal e cheiro-verde a gosto"]],
     steps: ["Pique a pimenta sem as sementes.", "Derreta a manteiga em fogo baixo com a pimenta.", "Junte os ovos e mexa devagar.", "Desligue ainda cremoso e acerte o sal."], storage: "Sirva na hora." },
+  { slug: 'vinagrete-de-coentro', first: true, plant: 'coentro', title: 'Vinagrete de coentro', summary: 'Frescor para peixes, carnes e feijão.', time: '15 min', level: 'Fácil', serves: 4,
+    ingredients: [[2, 'tomates'], [1, 'cebola roxa'], [1, 'punhado(s) de coentro'], [2, 'colheres de sopa de limão'], [3, 'colheres de sopa de azeite'], [0, 'Sal a gosto']],
+    steps: ['Pique tomate e cebola em cubos pequenos.', 'Pique o coentro com os talos finos.', 'Tempere com limão, azeite e sal.', 'Sirva logo.'], storage: 'Consuma no mesmo dia.' },
+  { slug: 'molho-verde-de-salsinha', first: true, plant: 'salsinha', title: 'Molho verde de salsinha', summary: 'Vai bem com legumes, pão e grelhados.', time: '10 min', level: 'Fácil', serves: 4,
+    ingredients: [[1, 'xícara(s) de folhas de salsinha'], [1, 'dente(s) de alho'], [100, 'ml de azeite'], [1, 'colher(es) de sopa de vinagre'], [0, 'Sal a gosto']],
+    steps: ['Lave e seque as folhas.', 'Pique tudo bem miúdo ou pulse no processador.', 'Misture o azeite, o vinagre e o sal.', 'Descanse alguns minutos antes de servir.'], storage: 'Na geladeira, em pote fechado, por até 2 dias.' },
+  { slug: 'biquinho-em-conserva', first: true, plant: 'biquinho', title: 'Biquinho em conserva', summary: 'O petisco clássico, feito com a sua colheita.', time: '20 min', level: 'Fácil', serves: 1,
+    ingredients: [[1, 'xícara(s) de pimentas biquinho'], [150, 'ml de vinagre'], [50, 'ml de água'], [1, 'colher(es) de chá de sal'], [1, 'colher(es) de chá de açúcar']],
+    steps: ['Ferva o pote e a tampa e deixe secar.', 'Lave as pimentas, retire os cabos e seque.', 'Ferva o vinagre com a água, o sal e o açúcar.', 'Cubra as pimentas no pote, feche e leve à geladeira.'], storage: 'Sempre na geladeira, com as pimentas cobertas. Descarte se houver mofo ou cheiro estranho.' },
+  { slug: 'jalapeno-recheado', first: true, plant: 'jalapeno', title: 'Jalapeño recheado', summary: 'Cremoso por dentro e tostado por fora.', time: '30 min', level: 'Fácil', serves: 2,
+    ingredients: [[6, 'pimentas jalapeño'], [100, 'g de cream cheese'], [50, 'g de queijo ralado'], [0, 'Sal a gosto']],
+    steps: ['Use luvas. Corte ao meio e retire as sementes.', 'Misture os queijos e o sal.', 'Recheie as metades.', 'Asse a 200 °C por cerca de 20 minutos, até dourar.'], storage: 'Sirva na hora.' },
 ];

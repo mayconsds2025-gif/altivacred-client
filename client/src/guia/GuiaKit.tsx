@@ -6,6 +6,7 @@ import Cena from "./Cena";
 import Planta from "./Planta";
 import Momento, { momentos } from "./Momento";
 import { Card, Plant, Stage, plants, problems, recipes } from "./dados";
+import { Kit } from "./kits";
 
 // Guarda as escolhas só no aparelho da pessoa (sem banco de dados).
 function useSaved<T>(key: string, initial: T) {
@@ -56,15 +57,17 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
 const Title = ({ children }: { children: React.ReactNode }) => (
   <h1 className="mc-display mt-2 text-[2rem] font-light leading-tight text-[#173D2B]">{children}</h1>
 );
-const Stageframe = ({ children }: { children: React.ReactNode }) => (
-  <div className="mb-5 h-[34dvh] min-h-[11rem] shrink-0 overflow-hidden rounded-[2rem] bg-[#173D2B] p-2">{children}</div>
+const Stageframe = ({ children, small = false }: { children: React.ReactNode; small?: boolean }) => (
+  <div className={`mb-5 shrink-0 overflow-hidden rounded-[2rem] bg-[#173D2B] p-2 ${small ? "h-[20dvh]" : "h-[34dvh] min-h-[11rem]"}`}>{children}</div>
 );
 
-export default function GuiaIniciante() {
-  const [plant, setPlant] = useSaved<Plant | null>("mc-planta", null);
-  const [date, setDate] = useSaved<string>("mc-plantio", "");
+export default function GuiaKit({ kit }: { kit: Kit }) {
+  const [plant, setPlant] = useSaved<Plant | null>(`mc-${kit.id}-planta`, null);
+  const [dates, setDates] = useSaved<Record<string, string>>(`mc-${kit.id}-plantio`, {});
+  const date = (plant && dates[plant]) || "";
+  const setDate = (d: string) => { if (plant) setDates({ ...dates, [plant]: d }); };
   const [done, setDone] = useSaved<Record<string, boolean>>("mc-passos", {});
-  const [pos, setPos] = useSaved<number>("mc-posicao", 0);
+  const [pos, setPos] = useSaved<number>(`mc-${kit.id}-posicao`, 0);
   const [panel, setPanel] = useState<"ajuda" | "indice" | null>(null);
   const [problem, setProblem] = useState<number | null>(null);
   const [terra, setTerra] = useState<number | null>(null);
@@ -78,7 +81,7 @@ export default function GuiaIniciante() {
 
   const go = useCallback((i: number) => { setPos(Math.min(Math.max(i, 0), slides.length - 1)); setTerra(null); setPanel(null); }, [slides.length, setPos]);
 
-  useEffect(() => { document.title = "Guia do Kit Iniciante | ManjeriCo"; track("AbriuGuiaIniciante"); }, []);
+  useEffect(() => { document.title = `Guia do ${kit.name} | ManjeriCo`; track(`AbriuGuia_${kit.id}`); }, [kit]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).tagName === "INPUT") return;
@@ -130,7 +133,7 @@ export default function GuiaIniciante() {
           </div>
           <div className="mt-2 flex items-center justify-between text-[#173D2B]">
             <Link to="/guias" aria-label="Fechar o guia" className="p-2"><X className="h-5 w-5" /></Link>
-            <p className="text-xs font-semibold">{s >= 0 && plant ? `${s + 1} de 5 · ${plants[plant].stages[s].title}` : "Kit Iniciante"}</p>
+            <p className="text-xs font-semibold">{s >= 0 && plant ? `${s + 1} de 5 · ${plants[plant].stages[s].title}` : kit.name}</p>
             <button onClick={() => setPanel("indice")} disabled={!plant} aria-label="Ver etapas" className="p-2 disabled:opacity-20"><List className="h-5 w-5" /></button>
           </div>
         </header>
@@ -145,13 +148,13 @@ export default function GuiaIniciante() {
         >
           {slide.kind === "escolha" && (
             <>
-              <Stageframe><Planta stage={4} plant={plant ?? "manjericao"} /></Stageframe>
-              <Eyebrow>Guia de cultivo</Eyebrow>
+              <Stageframe small={kit.plants.length > 2}><Planta stage={4} plant={plant ?? kit.plants[0]} /></Stageframe>
+              <Eyebrow>Guia de cultivo · {kit.name}</Eyebrow>
               <Title>Sua primeira colheita <span className="italic text-[#C96A3B]">começa aqui.</span></Title>
-              <p className="mt-3 text-sm leading-6 text-[#526354]">O que você vai plantar?</p>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                {(Object.keys(plants) as Plant[]).map((key) => (
-                  <button key={key} onClick={() => { setPlant(key); setPos(1); track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta"); }} className={`rounded-3xl border p-4 text-left ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}>
+              <p className="mt-3 text-sm leading-6 text-[#526354]">{kit.question}</p>
+              <div className={`mt-3 grid gap-3 ${kit.plants.length > 2 ? "grid-cols-1" : "grid-cols-2"}`}>
+                {kit.plants.map((key) => (
+                  <button key={key} onClick={() => { setPlant(key); setPos(1); track(`Guia_${key}`); }} className={`rounded-3xl border p-4 text-left ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}>
                     <span className="mc-display block text-lg leading-tight">{plants[key].name}</span>
                     <span className="mt-2 block text-xs opacity-70">{plants[key].level} · colhe em {plants[key].harvest}</span>
                   </button>

@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import Layout, { InstagramCta } from "./Layout";
-import { Plant, plants, recipes } from "./dados";
+import { Plant, launched, plants, recipes } from "./dados";
 
 export default function ReceitasPage() {
   const [filter, setFilter] = useState<Plant | "todas">("todas");
   const list = recipes
-    .filter((r) => filter === "todas" || r.plant === filter)
+    .filter((r) => launched.includes(r.plant) && (filter === "todas" || r.plant === filter))
     .sort((a, b) => Number(!!b.first) - Number(!!a.first));
   const options: [Plant | "todas", string][] = [["todas", "Todas"], ["manjericao", "Manjericão"], ["malagueta", "Malagueta"]];
 
