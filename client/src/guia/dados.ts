@@ -133,14 +133,14 @@ export const plants: Record<Plant, {
       },
       {
         title: 'Crescimento e flores', from: 60, when: '3º e 4º meses',
-        intro: 'A planta vira um pequeno arbusto. É o momento de dar mais espaço.',
+        intro: 'A planta ganha forma de arbusto e começa a se preparar para dar frutos.',
         cards: [
-          { title: 'Vaso maior', text: 'Passe para um vaso de pelo menos 5 litros, que não vem no kit.', why: 'No vaso pequeno a planta vive, mas produz pouco.', scene: 'transplante' },
+          { title: 'Regue de olho na terra', text: 'Toque na terra todos os dias e regue quando a superfície secar.', why: 'O vaso do kit seca rápido, principalmente nos dias quentes e de sol forte.', scene: 'dedo' },
           { title: 'Ajude as flores', text: 'Toque de leve nas flores a cada poucos dias.', why: 'Dentro de casa há menos vento e insetos para levar o pólen.', scene: 'flor' },
           { title: 'Dê apoio', text: 'Se o caule pesar, amarre sem apertar a um palito.', why: 'Galho carregado pode quebrar antes de amadurecer os frutos.', scene: 'apoio' },
         ],
         expect: 'Pequenas flores brancas. Depois delas vêm os frutos.',
-        avoid: 'Adiar a troca de vaso.',
+        avoid: 'Deixar a terra secar por completo.',
       },
       {
         title: 'Colheita', from: 120, when: 'A partir do 4º ou 5º mês',
