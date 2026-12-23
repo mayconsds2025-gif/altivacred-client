@@ -1,30 +1,16 @@
 export type Plant = "manjericao" | "malagueta";
 
+export type Card = { title: string; text: string; why: string; scene: string };
+
 export type Stage = {
   title: string;
   from: number; // dia a partir do plantio
   when: string;
   intro: string;
-  tasks: string[];
+  cards: Card[];
   expect: string;
   avoid: string;
 };
-
-const preparo = (depth: string): Stage => ({
-  title: "Preparo e plantio",
-  from: 0,
-  when: "Dia 1",
-  intro: "Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos e faça com calma.",
-  tasks: [
-    "Confira se o vaso tem furo no fundo para a água escorrer",
-    "Coloque o substrato sem apertar, deixando um dedo abaixo da borda",
-    "Umedeça o substrato antes de semear",
-    depth,
-    "Apoie o vaso em um pratinho, em um lugar claro",
-  ],
-  expect: "Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.",
-  avoid: "Enterrar demais as sementes. Sem força para chegar à superfície, elas não nascem.",
-});
 
 export const plants: Record<Plant, {
   name: string; latin: string; tagline: string; level: string; germination: string; harvest: string; sun: string; water: string; climate: string; stages: Stage[];
@@ -40,34 +26,62 @@ export const plants: Record<Plant, {
     water: "Terra sempre levemente úmida",
     climate: "Gosta de calor",
     stages: [
-      preparo("Espalhe 4 a 6 sementes e cubra com uma camada bem fina"),
       {
-        title: "Germinação", from: 1, when: "Dias 2 a 14",
-        intro: "A fase da paciência. A semente precisa de umidade constante e calor para acordar.",
-        tasks: ["Toque na terra todos os dias", "Se a superfície secar, borrife ou regue devagar", "Mantenha longe de vento frio e chuva forte"],
-        expect: "Dois cotilédones: as primeiras folhinhas, arredondadas, diferentes das folhas adultas.",
-        avoid: "Jato forte de água, que desloca ou afunda as sementes.",
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Umedeça antes', text: 'Regue devagar até a terra ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 4 a 6 sementes e cubra com uma camada bem fina.', why: 'Sementes pequenas têm pouca reserva. Se ficam fundas, não alcançam a superfície.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
       },
       {
-        title: "Mudinha", from: 15, when: "Semanas 3 e 4",
-        intro: "Agora a planta começa a ter cara de manjericão e precisa de luz de verdade.",
-        tasks: ["Leve para o lugar com sol da manhã", "Deixe só as 2 ou 3 mudas mais fortes", "Gire o vaso a cada poucos dias para crescer reto", "Regue quando a superfície começar a secar"],
-        expect: "Pares de folhas verdadeiras, já com o perfume característico.",
-        avoid: "Ter pena de desbastar. Muda demais no mesmo vaso disputa água, luz e espaço.",
+        title: 'Germinação', from: 1, when: 'Dias 2 a 14',
+        intro: 'A fase da paciência. A semente precisa de umidade constante e calor para acordar.',
+        cards: [
+          { title: 'Toque na terra', text: 'Uma vez por dia, encoste o dedo na superfície.', why: 'O dedo diz mais que o calendário: cada casa seca em um ritmo.', scene: 'dedo' },
+          { title: 'Regue com delicadeza', text: 'Se secou, borrife ou regue em fio fino.', why: 'Jato forte abre buracos e afunda as sementes.', scene: 'agua' },
+          { title: 'Proteja do frio', text: 'Deixe longe de vento frio e chuva forte.', why: 'Manjericão é de clima quente. No frio, a germinação demora muito mais.', scene: 'sol' },
+        ],
+        expect: 'Duas folhinhas arredondadas, diferentes das folhas adultas.',
+        avoid: 'Encharcar para apressar.',
       },
       {
-        title: "Crescimento", from: 30, when: "Semanas 5 a 8",
-        intro: "É a hora de dar forma à planta. Um corte no lugar certo vira dois ramos novos.",
-        tasks: ["Quando houver 3 ou 4 pares de folhas, corte a ponta logo acima de um par", "Garanta de 4 a 6 horas de sol", "Observe o verso das folhas uma vez por semana"],
-        expect: "Planta mais cheia, com ramos saindo dos pontos onde você podou.",
-        avoid: "Deixar crescer só para cima. Fica alta, fina e com poucas folhas.",
+        title: 'Mudinha', from: 15, when: 'Semanas 3 e 4',
+        intro: 'Agora a planta começa a ter cara de manjericão e precisa de luz de verdade.',
+        cards: [
+          { title: 'Apresente ao sol', text: 'Leve para onde bate o sol da manhã.', why: 'Faça a mudança aos poucos, ao longo de alguns dias, para não queimar as folhas.', scene: 'sol' },
+          { title: 'Escolha as mais fortes', text: 'Deixe 2 ou 3 mudas e corte as outras rente à terra.', why: 'Cortar em vez de arrancar não mexe na raiz de quem fica.', scene: 'desbaste' },
+          { title: 'Gire o vaso', text: 'A cada poucos dias, vire um quarto de volta.', why: 'A planta se inclina para a luz. Girar faz o caule crescer reto.', scene: 'gira' },
+        ],
+        expect: 'Pares de folhas verdadeiras, já com perfume.',
+        avoid: 'Ter pena de desbastar. Muda demais disputa água e luz.',
       },
       {
-        title: "Colheita", from: 60, when: "A partir de 2 meses",
-        intro: "Colher é também cuidar. Pouco e sempre mantém a planta produzindo.",
-        tasks: ["Colha as pontas, logo acima de um par de folhas", "Retire no máximo um terço da planta por vez", "Corte as flores assim que aparecerem", "Use as folhas frescas, no mesmo dia"],
-        expect: "Novas brotações alguns dias depois de cada colheita.",
-        avoid: "Arrancar só as folhas de baixo e deixar o talo pelado.",
+        title: 'Crescimento', from: 30, when: 'Semanas 5 a 8',
+        intro: 'Hora de dar forma à planta. Um corte no lugar certo vira dois ramos novos.',
+        cards: [
+          { title: 'Primeira poda', text: 'Com 3 ou 4 pares de folhas, corte a ponta logo acima de um par.', why: 'Dos dois cantinhos abaixo do corte nascem dois ramos.', scene: 'tesoura' },
+          { title: 'Garanta o sol', text: 'De 4 a 6 horas por dia.', why: 'Pouca luz deixa o caule fino e as folhas pequenas e sem aroma.', scene: 'sol' },
+          { title: 'Olhe por baixo', text: 'Uma vez por semana, vire as folhas com cuidado.', why: 'Pulgões se escondem no verso. No começo, saem só com água.', scene: 'lupa' },
+        ],
+        expect: 'Planta mais cheia, ramificando onde você podou.',
+        avoid: 'Deixar crescer só para cima.',
+      },
+      {
+        title: 'Colheita', from: 60, when: 'A partir de 2 meses',
+        intro: 'Colher é também cuidar. Pouco e sempre mantém a planta produzindo.',
+        cards: [
+          { title: 'Colha pelas pontas', text: 'Corte logo acima de um par de folhas.', why: 'Assim cada colheita funciona como uma poda e a planta se enche.', scene: 'tesoura' },
+          { title: 'Deixe a maior parte', text: 'Tire no máximo um terço por vez.', why: 'A planta precisa das folhas para se recuperar.', scene: 'colheita' },
+          { title: 'Corte as flores', text: 'Assim que aparecerem, tire a espiga.', why: 'Depois de florescer, ela gasta energia em sementes e as folhas perdem sabor.', scene: 'flor' },
+        ],
+        expect: 'Novas brotações alguns dias depois de cada colheita.',
+        avoid: 'Tirar só as folhas de baixo e deixar o talo pelado.',
       },
     ],
   },
@@ -82,34 +96,62 @@ export const plants: Record<Plant, {
     water: "Regar quando a superfície secar",
     climate: "Precisa de calor",
     stages: [
-      preparo("Espalhe 3 a 5 sementes e cubra com cerca de meio centímetro"),
       {
-        title: "Germinação", from: 1, when: "Semanas 1 a 4",
-        intro: "A malagueta é lenta para acordar. Demorar não quer dizer que deu errado.",
-        tasks: ["Mantenha o substrato úmido, sem encharcar", "Deixe no cômodo mais quente e claro", "Não revire a terra para procurar a semente"],
-        expect: "Um caule curvado rompendo a terra, seguido de duas folhinhas estreitas.",
-        avoid: "Desistir antes de quatro semanas ou afogar a semente tentando apressar.",
+        title: 'Preparo e plantio', from: 0, when: 'Dia 1',
+        intro: 'Um bom começo vale mais que qualquer correção depois. Separe uns quinze minutos, forre a mesa e faça com calma.',
+        cards: [
+          { title: 'Confira o fundo', text: 'Veja se o vaso tem furo para a água sair.', why: 'Raiz parada em água fica sem ar e apodrece. Sem furo, regue com muito menos água.', scene: 'furo' },
+          { title: 'Coloque o substrato', text: 'Encha sem apertar e pare um dedo abaixo da borda.', why: 'Terra fofa deixa a raiz avançar. A folga evita que tudo transborde na rega.', scene: 'substrato' },
+          { title: 'Umedeça antes', text: 'Regue devagar até a terra ficar úmida por igual.', why: 'Semear em terra já molhada evita que a rega leve as sementes para o fundo.', scene: 'agua' },
+          { title: 'Semeie', text: 'Espalhe 3 a 5 sementes e cubra com cerca de meio centímetro.', why: 'Sementes pequenas têm pouca reserva. Se ficam fundas, não alcançam a superfície.', scene: 'semente' },
+          { title: 'Escolha a casa dela', text: 'Deixe o vaso, com pratinho se tiver, em lugar claro e protegido.', why: 'Vento e chuva forte deslocam as sementes. Esvazie o pratinho se juntar água.', scene: 'sol' },
+        ],
+        expect: 'Por enquanto, só terra úmida. O trabalho está acontecendo por baixo.',
+        avoid: 'Enterrar demais as sementes.',
       },
       {
-        title: "Mudinha", from: 30, when: "2º mês",
-        intro: "A muda cresce devagar enquanto forma raízes. Sol é o principal alimento agora.",
-        tasks: ["Leve para o lugar com mais sol", "Deixe apenas a muda mais forte", "Regue direto na terra, sem molhar as folhas"],
-        expect: "Folhas verdadeiras, lisas e pontudas, e um caule cada vez mais firme.",
-        avoid: "Pouca luz. O caule estica e a planta tomba.",
+        title: 'Germinação', from: 1, when: 'Semanas 1 a 4',
+        intro: 'A malagueta é lenta para acordar. Demorar não quer dizer que deu errado.',
+        cards: [
+          { title: 'Umidade constante', text: 'A terra deve ficar úmida, nunca encharcada.', why: 'Secar uma vez no meio do processo pode interromper a germinação.', scene: 'dedo' },
+          { title: 'Calor ajuda', text: 'Deixe no cômodo mais quente e claro.', why: 'Quanto mais frio, mais demorado. No inverno, tenha paciência extra.', scene: 'sol' },
+          { title: 'Não revire a terra', text: 'Resista à vontade de procurar a semente.', why: 'A primeira raiz é muito frágil e quebra fácil.', scene: 'semente' },
+        ],
+        expect: 'Um caule curvado rompendo a terra e duas folhinhas estreitas.',
+        avoid: 'Desistir antes de quatro semanas.',
       },
       {
-        title: "Crescimento e flores", from: 60, when: "3º e 4º meses",
-        intro: "A planta vira um pequeno arbusto. É o momento de dar mais espaço.",
-        tasks: ["Passe para um vaso maior, de pelo menos 5 litros", "Mantenha o torrão inteiro na mudança", "Toque de leve nas flores para ajudar na polinização", "Coloque um apoio se o caule pesar"],
-        expect: "Pequenas flores brancas. Depois delas vêm os frutos.",
-        avoid: "Manter no vaso pequeno. A planta vive, mas produz pouco.",
+        title: 'Mudinha', from: 30, when: '2º mês',
+        intro: 'A muda cresce devagar enquanto forma raízes. Sol é o principal alimento agora.',
+        cards: [
+          { title: 'Muito sol', text: 'Leve para o lugar mais ensolarado da casa.', why: 'Aumente o tempo de sol aos poucos para as folhas se adaptarem.', scene: 'sol' },
+          { title: 'Fique com uma', text: 'Deixe só a muda mais forte e corte as outras rente à terra.', why: 'Um vaso pequeno sustenta bem uma pimenteira de cada vez.', scene: 'desbaste' },
+          { title: 'Regue na terra', text: 'Evite molhar as folhas.', why: 'Folha molhada por muito tempo favorece fungos.', scene: 'agua' },
+        ],
+        expect: 'Folhas lisas e pontudas, com o caule cada vez mais firme.',
+        avoid: 'Pouca luz. O caule estica e a planta tomba.',
       },
       {
-        title: "Colheita", from: 120, when: "A partir do 4º ou 5º mês",
-        intro: "Os frutos começam verdes e ficam vermelhos quando maduros.",
-        tasks: ["Colha cortando o cabinho com tesoura", "Lave as mãos logo depois e não toque nos olhos", "Guarde as pimentas secas na geladeira", "Deixe os frutos longe de crianças e animais"],
-        expect: "Com sol e cuidado, novas levas de flores e frutos.",
-        avoid: "Puxar o fruto com a mão e quebrar o galho.",
+        title: 'Crescimento e flores', from: 60, when: '3º e 4º meses',
+        intro: 'A planta vira um pequeno arbusto. É o momento de dar mais espaço.',
+        cards: [
+          { title: 'Vaso maior', text: 'Passe para um vaso de pelo menos 5 litros, que não vem no kit.', why: 'No vaso pequeno a planta vive, mas produz pouco.', scene: 'transplante' },
+          { title: 'Ajude as flores', text: 'Toque de leve nas flores a cada poucos dias.', why: 'Dentro de casa há menos vento e insetos para levar o pólen.', scene: 'flor' },
+          { title: 'Dê apoio', text: 'Se o caule pesar, amarre sem apertar a um palito.', why: 'Galho carregado pode quebrar antes de amadurecer os frutos.', scene: 'apoio' },
+        ],
+        expect: 'Pequenas flores brancas. Depois delas vêm os frutos.',
+        avoid: 'Adiar a troca de vaso.',
+      },
+      {
+        title: 'Colheita', from: 120, when: 'A partir do 4º ou 5º mês',
+        intro: 'Os frutos começam verdes e ficam vermelhos quando maduros.',
+        cards: [
+          { title: 'Corte o cabinho', text: 'Use tesoura em vez de puxar.', why: 'Puxar pode quebrar o galho inteiro.', scene: 'tesoura' },
+          { title: 'Proteja as mãos', text: 'Lave logo depois e não toque nos olhos.', why: 'A ardência passa da pele para os olhos com facilidade. Luvas ajudam.', scene: 'maos' },
+          { title: 'Guarde com cuidado', text: 'Seque e leve à geladeira, longe de crianças e animais.', why: 'Fruto seco por fora dura mais.', scene: 'fruto' },
+        ],
+        expect: 'Com sol e cuidado, novas levas de flores e frutos.',
+        avoid: 'Deixar fruto maduro ao alcance de quem não sabe que arde.',
       },
     ],
   },

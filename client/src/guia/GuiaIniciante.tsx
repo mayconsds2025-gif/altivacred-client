@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Droplets, Eye, Sun, Thermometer, Timer } from "lucide-react";
-import Layout, { InstagramCta, track } from "./Layout";
+import { AlertTriangle, ArrowRight, Check, ChevronDown, ChevronLeft, Eye, LifeBuoy, List, X } from "lucide-react";
+import { InstagramCta, track } from "./Layout";
+import Cena from "./Cena";
 import Planta from "./Planta";
 import Momento, { momentos } from "./Momento";
-import { Plant, plants, problems, recipes } from "./dados";
+import { Card, Plant, Stage, plants, problems, recipes } from "./dados";
 
 // Guarda as escolhas só no aparelho da pessoa (sem banco de dados).
 function useSaved<T>(key: string, initial: T) {
@@ -20,157 +21,282 @@ const today = () => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
+type Slide =
+  | { kind: "escolha" }
+  | { kind: "data" }
+  | { kind: "capitulo"; s: number; stage: Stage }
+  | { kind: "passo"; s: number; n: number; card: Card; stage: Stage }
+  | { kind: "terra"; s: number }
+  | { kind: "espere"; s: number; stage: Stage }
+  | { kind: "momento"; s: number }
+  | { kind: "final" };
+
+function build(plant: Plant | null): Slide[] {
+  if (!plant) return [{ kind: "escolha" }];
+  const list: Slide[] = [{ kind: "escolha" }, { kind: "data" }];
+  plants[plant].stages.forEach((stage, s) => {
+    list.push({ kind: "capitulo", s, stage });
+    stage.cards.forEach((card, n) => list.push({ kind: "passo", s, n, card, stage }));
+    if (s === 1) list.push({ kind: "terra", s });
+    list.push({ kind: "espere", s, stage }, { kind: "momento", s });
+  });
+  list.push({ kind: "final" });
+  return list;
+}
+
+const soil = [
+  { label: "Seca e clara", answer: "Hora de regar, devagar, até ficar úmida por igual." },
+  { label: "Úmida, sem poça", answer: "Perfeito. Não precisa fazer nada hoje." },
+  { label: "Encharcada", answer: "Pare de regar, esvazie o pratinho e espere secar um pouco." },
+];
+
+const Eyebrow = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-[#C96A3B]">{children}</p>
+);
+const Title = ({ children }: { children: React.ReactNode }) => (
+  <h1 className="mc-display mt-2 text-[2rem] font-light leading-tight text-[#173D2B]">{children}</h1>
+);
+const Stageframe = ({ children }: { children: React.ReactNode }) => (
+  <div className="mb-5 h-[34dvh] min-h-[11rem] shrink-0 overflow-hidden rounded-[2rem] bg-[#173D2B] p-2">{children}</div>
+);
+
 export default function GuiaIniciante() {
   const [plant, setPlant] = useSaved<Plant | null>("mc-planta", null);
   const [date, setDate] = useSaved<string>("mc-plantio", "");
-  const [done, setDone] = useSaved<Record<string, boolean>>("mc-tarefas", {});
-  const [chosen, setChosen] = useState<number | null>(null);
+  const [done, setDone] = useSaved<Record<string, boolean>>("mc-passos", {});
+  const [pos, setPos] = useSaved<number>("mc-posicao", 0);
+  const [panel, setPanel] = useState<"ajuda" | "indice" | null>(null);
   const [problem, setProblem] = useState<number | null>(null);
+  const [terra, setTerra] = useState<number | null>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
 
-  useEffect(() => track("AbriuGuiaIniciante"), []);
+  const slides = build(plant);
+  const index = Math.min(Math.max(pos, 0), slides.length - 1);
+  const slide = slides[index];
+  const s = "s" in slide ? slide.s : -1;
 
-  const data = plant ? plants[plant] : null;
-  const days = date ? Math.max(0, Math.floor((Date.parse(today()) - Date.parse(date)) / 86400000)) : null;
-  const current = data && days !== null ? data.stages.reduce((acc, s, i) => (days >= s.from ? i : acc), 0) : 0;
-  const index = chosen ?? current;
-  const stage = data?.stages[index];
-  const completed = stage ? stage.tasks.filter((_, i) => done[`${plant}-${index}-${i}`]).length : 0;
+  const go = useCallback((i: number) => { setPos(Math.min(Math.max(i, 0), slides.length - 1)); setTerra(null); setPanel(null); }, [slides.length, setPos]);
+
+  useEffect(() => { document.title = "Guia do Kit Iniciante | ManjeriCo"; track("AbriuGuiaIniciante"); }, []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).tagName === "INPUT") return;
+      if (e.key === "ArrowRight" && plant) go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [go, index, plant]);
+
+  const up = (e: React.PointerEvent) => {
+    if (!start.current) return;
+    const dx = e.clientX - start.current.x;
+    const dy = e.clientY - start.current.y;
+    start.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && (dx > 0 || plant)) { swiped.current = true; go(index + (dx < 0 ? 1 : -1)); }
+  };
+  const tap = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (swiped.current) { swiped.current = false; return; }
+    if ((e.target as HTMLElement).closest("button,a,input,label,summary") || !plant) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    go(index + (e.clientX - box.left < box.width * 0.25 ? -1 : 1));
+  };
+
+  const currentStage = () => {
+    if (!plant || !date) return 0;
+    const days = Math.floor((Date.parse(today()) - Date.parse(date)) / 86400000);
+    return plants[plant].stages.reduce((acc, st, i) => (days >= st.from ? i : acc), 0);
+  };
+  const chapterStart = (i: number) => slides.findIndex((x) => x.kind === "capitulo" && x.s === i);
+  const chapter = slides.filter((x) => "s" in x && x.s === s);
+  const inChapter = chapter.indexOf(slide);
 
   return (
-    <Layout title="Guia do Kit Iniciante">
-      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C96A3B]">Kit Iniciante · Guia de cultivo</p>
-      <h1 className="mc-display mt-3 text-4xl font-light leading-tight text-[#173D2B] sm:text-5xl">
-        Sua primeira colheita <span className="italic text-[#C96A3B]">começa aqui.</span>
-      </h1>
-
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        {(Object.keys(plants) as Plant[]).map((key) => (
-          <button
-            key={key}
-            onClick={() => { setPlant(key); setChosen(null); track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta"); }}
-            aria-pressed={plant === key}
-            className={`rounded-3xl border p-4 text-left transition ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white shadow-lg" : "border-[#173D2B]/15 bg-white text-[#173D2B]"}`}
-          >
-            <span className="mc-display block text-xl leading-tight">{plants[key].name}</span>
-            <span className="mt-1 block text-xs italic opacity-70">{plants[key].latin}</span>
-            <span className="mt-3 block text-[0.65rem] font-semibold uppercase tracking-[0.18em] opacity-80">{plants[key].level}</span>
-          </button>
-        ))}
-      </div>
-
-      {!data && <p className="mt-6 text-center leading-7 text-[#526354]">Escolha a semente que você vai plantar para montar o seu guia.</p>}
-
-      {data && stage && plant && (
-        <>
-          <p className="mt-6 leading-7 text-[#526354]">{data.tagline}</p>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            {[
-              { icon: Timer, label: "Germina em", value: data.germination },
-              { icon: CalendarDays, label: "Colhe em", value: data.harvest },
-              { icon: Sun, label: "Sol", value: data.sun },
-              { icon: Droplets, label: "Água", value: data.water },
-            ].map(({ icon: Icon, label, value }) => (
-              <div key={label} className="rounded-2xl bg-white p-4">
-                <Icon className="h-5 w-5 text-[#47734C]" />
-                <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#526354]">{label}</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#173D2B]">{value}</p>
-              </div>
+    <div className="mc-sans flex justify-center bg-[#0F2B1E]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap');
+        .mc-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        .mc-display { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; }
+        @keyframes mc-in { from { opacity: 0; transform: translateX(22px) } to { opacity: 1; transform: none } }
+        .mc-in { animation: mc-in .35s ease-out }
+      `}</style>
+      <div className="relative flex h-[100dvh] w-full max-w-md flex-col overflow-hidden bg-[#F8F4E9] text-[#24382B]">
+        <header className="px-4 pt-3">
+          <div className="flex gap-1" aria-hidden="true">
+            {(s >= 0 ? chapter : slides.slice(0, 2)).map((_, i) => (
+              <span key={i} className={`h-1 flex-1 rounded-full ${i <= (s >= 0 ? inChapter : index) ? "bg-[#173D2B]" : "bg-[#173D2B]/15"}`} />
             ))}
           </div>
-          <p className="mt-3 flex items-center gap-2 text-xs text-[#526354]"><Thermometer className="h-4 w-4" /> {data.climate}. Prazos são médias e variam com clima e luz.</p>
+          <div className="mt-2 flex items-center justify-between text-[#173D2B]">
+            <Link to="/guias" aria-label="Fechar o guia" className="p-2"><X className="h-5 w-5" /></Link>
+            <p className="text-xs font-semibold">{s >= 0 && plant ? `${s + 1} de 5 · ${plants[plant].stages[s].title}` : "Kit Iniciante"}</p>
+            <button onClick={() => setPanel("indice")} disabled={!plant} aria-label="Ver etapas" className="p-2 disabled:opacity-20"><List className="h-5 w-5" /></button>
+          </div>
+        </header>
 
-          <section className="mt-8 rounded-[1.75rem] bg-[#173D2B] p-6 text-[#F8F4E9]">
-            <label className="block text-sm font-semibold" htmlFor="plantio">Quando você plantou?</label>
-            <div className="mt-3 flex gap-2">
-              <input id="plantio" type="date" max={today()} value={date} onChange={(e) => { setDate(e.target.value); setChosen(null); }} className="min-w-0 flex-1 rounded-full bg-[#F8F4E9] px-4 py-3 text-sm text-[#173D2B]" />
-              <button onClick={() => { setDate(today()); setChosen(null); }} className="rounded-full bg-[#C96A3B] px-5 text-sm font-semibold">Hoje</button>
-            </div>
-            <Planta stage={index} plant={plant} />
-            <p className="mc-display text-center text-2xl">
-              {days === null ? "Sua jornada em 5 etapas" : <>Dia {days + 1}: <span className="italic text-[#D98A60]">{data.stages[current].title.toLowerCase()}</span></>}
-            </p>
-          </section>
+        <div
+          key={index}
+          onPointerDown={(e) => { swiped.current = false; start.current = { x: e.clientX, y: e.clientY }; }}
+          onPointerUp={up}
+          onClick={tap}
+          style={{ touchAction: "pan-y" }}
+          className="mc-in flex flex-1 select-none flex-col overflow-y-auto px-6 pb-4 pt-3"
+        >
+          {slide.kind === "escolha" && (
+            <>
+              <Stageframe><Planta stage={4} plant={plant ?? "manjericao"} /></Stageframe>
+              <Eyebrow>Guia de cultivo</Eyebrow>
+              <Title>Sua primeira colheita <span className="italic text-[#C96A3B]">começa aqui.</span></Title>
+              <p className="mt-3 text-sm leading-6 text-[#526354]">O que você vai plantar?</p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {(Object.keys(plants) as Plant[]).map((key) => (
+                  <button key={key} onClick={() => { setPlant(key); setPos(1); track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta"); }} className={`rounded-3xl border p-4 text-left ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}>
+                    <span className="mc-display block text-lg leading-tight">{plants[key].name}</span>
+                    <span className="mt-2 block text-xs opacity-70">{plants[key].level} · colhe em {plants[key].harvest}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
-          <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
-            {data.stages.map((s, i) => (
-              <button key={s.title} onClick={() => setChosen(i)} aria-pressed={index === i} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${index === i ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}>
-                {i + 1}. {s.title}{days !== null && i === current ? " •" : ""}
+          {slide.kind === "data" && plant && (
+            <>
+              <Stageframe><Planta stage={currentStage()} plant={plant} /></Stageframe>
+              <Eyebrow>{plants[plant].name} · {plants[plant].latin}</Eyebrow>
+              <Title>Quando você plantou?</Title>
+              <p className="mt-2 text-sm leading-6 text-[#526354]">{plants[plant].tagline}</p>
+              <div className="mt-4 flex gap-2">
+                <input type="date" aria-label="Data do plantio" max={today()} value={date} onChange={(e) => setDate(e.target.value)} className="min-w-0 flex-1 rounded-full border border-[#173D2B]/20 bg-white px-4 py-3 text-sm" />
+                <button onClick={() => { setDate(today()); go(chapterStart(0)); }} className="rounded-full bg-[#C96A3B] px-5 text-sm font-semibold text-white">Hoje</button>
+              </div>
+              <button onClick={() => go(chapterStart(currentStage()))} className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#173D2B] py-4 text-sm font-semibold text-white">
+                {date ? "Ir para a minha etapa" : "Ainda vou plantar"} <ArrowRight className="h-4 w-4" />
               </button>
-            ))}
-          </div>
+              <p className="mt-3 text-center text-xs text-[#526354]">Sol: {plants[plant].sun} · Germina em {plants[plant].germination}</p>
+            </>
+          )}
 
-          <section className="mt-3 rounded-[1.75rem] bg-white p-6 shadow-sm">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#C96A3B]">{stage.when}</p>
-            <h2 className="mc-display mt-1 text-3xl text-[#173D2B]">{stage.title}</h2>
-            <p className="mt-3 leading-7 text-[#526354]">{stage.intro}</p>
+          {slide.kind === "capitulo" && plant && (
+            <>
+              <Stageframe><Planta stage={slide.s} plant={plant} /></Stageframe>
+              <Eyebrow>Etapa {slide.s + 1} · {slide.stage.when}</Eyebrow>
+              <Title>{slide.stage.title}</Title>
+              <p className="mt-3 leading-7 text-[#526354]">{slide.stage.intro}</p>
+              {date && currentStage() === slide.s && <p className="mt-4 self-start rounded-full bg-[#E8EDE4] px-4 py-2 text-xs font-semibold text-[#173D2B]">Sua planta está aqui</p>}
+            </>
+          )}
 
-            <div className="mt-5 flex items-center justify-between text-sm font-semibold text-[#173D2B]">
-              <span>O que fazer</span><span>{completed} de {stage.tasks.length}</span>
-            </div>
-            <div className="mt-2 h-1.5 rounded-full bg-[#173D2B]/10"><div className="h-full rounded-full bg-[#47734C] transition-all" style={{ width: `${(completed / stage.tasks.length) * 100}%` }} /></div>
-            <ul className="mt-3 space-y-2">
-              {stage.tasks.map((t, i) => {
-                const id = `${plant}-${index}-${i}`;
-                return (
-                  <li key={id}>
-                    <button onClick={() => setDone({ ...done, [id]: !done[id] })} aria-pressed={!!done[id]} className="flex w-full items-start gap-3 rounded-2xl bg-[#F8F4E9] p-3 text-left text-sm leading-6">
-                      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${done[id] ? "border-[#47734C] bg-[#47734C] text-white" : "border-[#173D2B]/30"}`}>{done[id] && <Check className="h-3 w-3" />}</span>
-                      {t}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          {slide.kind === "passo" && plant && (() => {
+            const id = `${plant}-${slide.s}-${slide.n}`;
+            return (
+              <>
+                <Stageframe><Cena scene={slide.card.scene} plant={plant} /></Stageframe>
+                <Eyebrow>Passo {slide.n + 1} de {slide.stage.cards.length}</Eyebrow>
+                <Title>{slide.card.title}</Title>
+                <p className="mt-3 text-lg leading-8">{slide.card.text}</p>
+                <p className="mt-3 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6"><strong className="block text-[#173D2B]">Por quê</strong>{slide.card.why}</p>
+                <button onClick={() => setDone({ ...done, [id]: !done[id] })} aria-pressed={!!done[id]} className={`mt-4 flex shrink-0 items-center justify-center gap-2 rounded-full border py-3 text-sm font-semibold ${done[id] ? "border-[#47734C] bg-[#47734C] text-white" : "border-[#173D2B]/25 text-[#173D2B]"}`}>
+                  <Check className="h-4 w-4" /> {done[id] ? "Feito!" : "Marcar como feito"}
+                </button>
+              </>
+            );
+          })()}
 
-            {completed === stage.tasks.length && <p role="status" className="mc-display mt-4 text-center text-xl italic text-[#47734C]">Etapa concluída. Sua colheita está mais perto!</p>}
-
-            <div className="mt-5 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><Eye className="h-4 w-4" /> O que esperar</p><p className="mt-1">{stage.expect}</p></div>
-            <div className="mt-3 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><AlertTriangle className="h-4 w-4" /> Evite</p><p className="mt-1">{stage.avoid}</p></div>
-
-            <Momento key={`${plant}-${index}`} {...momentos[index]} />
-
-            <div className="mt-5 flex justify-between text-sm font-semibold text-[#173D2B]">
-              <button disabled={index === 0} onClick={() => setChosen(index - 1)} className="flex items-center gap-2 disabled:opacity-30"><ArrowLeft className="h-4 w-4" /> Anterior</button>
-              <button disabled={index === data.stages.length - 1} onClick={() => setChosen(index + 1)} className="flex items-center gap-2 disabled:opacity-30">Próxima <ArrowRight className="h-4 w-4" /></button>
-            </div>
-          </section>
-        </>
-      )}
-
-      <h2 className="mc-display mt-12 text-3xl text-[#173D2B]">Algo deu <span className="italic text-[#C96A3B]">errado?</span></h2>
-      <p className="mt-2 text-sm text-[#526354]">Toque no que você está vendo.</p>
-      <div className="mt-4 space-y-2">
-        {problems.map((p, i) => (
-          <div key={p.label} className="rounded-2xl bg-white">
-            <button onClick={() => setProblem(problem === i ? null : i)} aria-expanded={problem === i} className="flex w-full items-center justify-between p-4 text-left font-semibold text-[#173D2B]">
-              {p.label}<ChevronDown className={`h-4 w-4 transition ${problem === i ? "rotate-180" : ""}`} />
-            </button>
-            {problem === i && (
-              <div className="px-4 pb-4 text-sm leading-6">
-                <p className="font-semibold text-[#526354]">Causas comuns</p>
-                <ul className="mt-1 list-disc pl-5">{p.causes.map((c) => <li key={c}>{c}</li>)}</ul>
-                <p className="mt-3 rounded-xl bg-[#F0E1D4] p-3">{p.fix}</p>
+          {slide.kind === "terra" && plant && (
+            <>
+              <Stageframe><Cena scene="dedo" plant={plant} /></Stageframe>
+              <Eyebrow>Teste do dedo</Eyebrow>
+              <Title>Como está a terra agora?</Title>
+              <div className="mt-4 space-y-2">
+                {soil.map((o, i) => (
+                  <button key={o.label} onClick={() => setTerra(i)} aria-pressed={terra === i} className={`w-full rounded-2xl border px-4 py-3 text-left text-sm font-semibold ${terra === i ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white"}`}>{o.label}</button>
+                ))}
               </div>
-            )}
+              {terra !== null && <p role="status" className="mt-4 rounded-2xl bg-[#F0E1D4] p-4 leading-7">{soil[terra].answer}</p>}
+            </>
+          )}
+
+          {slide.kind === "espere" && plant && (
+            <>
+              <Stageframe><Planta stage={Math.min(slide.s + 1, 4)} plant={plant} /></Stageframe>
+              <Title>Fique de olho.</Title>
+              <div className="mt-4 rounded-3xl bg-[#E8EDE4] p-5 [&>p]:text-sm"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><Eye className="h-5 w-5" /> O que esperar</p><p className="mt-2 leading-6">{slide.stage.expect}</p></div>
+              <div className="mt-3 rounded-3xl bg-[#F0E1D4] p-5"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><AlertTriangle className="h-5 w-5" /> Evite</p><p className="mt-2 leading-7">{slide.stage.avoid}</p></div>
+            </>
+          )}
+
+          {slide.kind === "momento" && (
+            <div className="my-auto">
+              <Eyebrow>Etapa {slide.s + 1} de 5</Eyebrow>
+              <Title>Guarde este momento.</Title>
+              <Momento {...momentos[slide.s]} />
+            </div>
+          )}
+
+          {slide.kind === "final" && plant && (
+            <>
+              <Stageframe><Planta stage={4} plant={plant} /></Stageframe>
+              <Eyebrow>Da planta para a mesa</Eyebrow>
+              <Title>Agora, <span className="italic text-[#C96A3B]">saboreie.</span></Title>
+              <div className="mt-4 space-y-2">
+                {recipes.filter((r) => r.plant === plant).sort((a, b) => Number(!!b.first) - Number(!!a.first)).slice(0, 3).map((r) => (
+                  <Link key={r.slug} to={`/receitas/${r.slug}`} className="flex items-center justify-between rounded-2xl bg-white p-4 text-sm font-semibold text-[#173D2B]">{r.title}<ArrowRight className="h-4 w-4 shrink-0 text-[#C96A3B]" /></Link>
+                ))}
+              </div>
+              <div className="mt-4"><InstagramCta text="Mostre sua colheita" /></div>
+              <button onClick={() => go(0)} className="mt-4 text-sm font-semibold text-[#173D2B] underline">Voltar ao começo</button>
+            </>
+          )}
+        </div>
+
+        <footer className="flex items-center gap-3 border-t border-[#173D2B]/10 px-4 py-3">
+          <button onClick={() => go(index - 1)} disabled={index === 0} aria-label="Cartão anterior" className="rounded-full border border-[#173D2B]/20 p-3 disabled:opacity-25"><ChevronLeft className="h-5 w-5" /></button>
+          <button onClick={() => setPanel("ajuda")} className="flex items-center gap-2 rounded-full bg-[#F0E1D4] px-4 py-3 text-sm font-semibold text-[#173D2B]"><LifeBuoy className="h-4 w-4" /> Deu errado?</button>
+          {plant && index > 0 && index < slides.length - 1 && (
+            <button onClick={() => go(index + 1)} className="ml-auto flex items-center gap-2 rounded-full bg-[#173D2B] px-6 py-3 text-sm font-semibold text-white">Avançar <ArrowRight className="h-4 w-4" /></button>
+          )}
+        </footer>
+
+        {panel && (
+          <div className="absolute inset-0 z-10 flex flex-col justify-end bg-black/50" onClick={() => setPanel(null)}>
+            <div role="dialog" aria-modal="true" aria-label={panel === "ajuda" ? "Algo deu errado?" : "Etapas"} onClick={(e) => e.stopPropagation()} className="mc-in max-h-[80%] overflow-y-auto rounded-t-[2rem] bg-[#F8F4E9] p-6">
+              <div className="flex items-center justify-between">
+                <h2 className="mc-display text-2xl text-[#173D2B]">{panel === "ajuda" ? "O que você está vendo?" : "Etapas"}</h2>
+                <button onClick={() => setPanel(null)} aria-label="Fechar" className="p-2"><X className="h-5 w-5" /></button>
+              </div>
+              {panel === "indice" && plant && (
+                <div className="mt-4 space-y-2">
+                  {plants[plant].stages.map((st, i) => (
+                    <button key={st.title} onClick={() => go(chapterStart(i))} className="flex w-full items-center justify-between rounded-2xl bg-white p-4 text-left">
+                      <span><span className="block font-semibold text-[#173D2B]">{i + 1}. {st.title}</span><span className="text-xs text-[#526354]">{st.when}</span></span>
+                      <span className="text-xs font-semibold text-[#47734C]">{st.cards.filter((_, n) => done[`${plant}-${i}-${n}`]).length}/{st.cards.length}</span>
+                    </button>
+                  ))}
+                  <button onClick={() => go(0)} className="w-full py-3 text-sm font-semibold underline">Trocar de semente</button>
+                </div>
+              )}
+              {panel === "ajuda" && (
+                <div className="mt-4 space-y-2">
+                  {problems.map((p, i) => (
+                    <div key={p.label} className="rounded-2xl bg-white">
+                      <button onClick={() => setProblem(problem === i ? null : i)} aria-expanded={problem === i} className="flex w-full items-center justify-between p-4 text-left font-semibold text-[#173D2B]">
+                        {p.label}<ChevronDown className={`h-4 w-4 transition ${problem === i ? "rotate-180" : ""}`} />
+                      </button>
+                      {problem === i && (
+                        <div className="px-4 pb-4 text-sm leading-6">
+                          <p className="text-[#526354]">Causas comuns: {p.causes.join("; ").toLowerCase()}.</p>
+                          <p className="mt-2 rounded-xl bg-[#F0E1D4] p-3">{p.fix}</p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        ))}
+        )}
       </div>
-
-      {plant && (
-        <>
-          <h2 className="mc-display mt-12 text-3xl text-[#173D2B]">Para a sua <span className="italic text-[#C96A3B]">colheita</span></h2>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {recipes.filter((r) => r.plant === plant).sort((a, b) => Number(!!b.first) - Number(!!a.first)).map((r) => (
-              <Link key={r.slug} to={`/receitas/${r.slug}`} className="rounded-2xl bg-white p-4">
-                <span className="mc-display block text-lg leading-tight text-[#173D2B]">{r.title}</span>
-                <span className="mt-2 block text-xs text-[#526354]">{r.first ? "Primeira colheita" : "Colheita farta"} · {r.time}</span>
-              </Link>
-            ))}
-          </div>
-        </>
-      )}
-
-      <div className="mt-12"><InstagramCta text="Mostre sua planta no Instagram" /></div>
-    </Layout>
+    </div>
   );
 }
