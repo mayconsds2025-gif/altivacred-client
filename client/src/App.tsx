@@ -10,7 +10,6 @@ import {
   Droplets,
   Gift,
   Heart,
-  Home,
   Instagram,
   Leaf,
   Menu,
@@ -228,6 +227,7 @@ const buy = () => {
     { label: "A marca", id: "sobre" },
     { label: "O ciclo", id: "como-funciona" },
     { label: "O kit", id: "o-kit" },
+    { label: "Comunidade", id: "comunidade" },
     { label: "Dúvidas", id: "duvidas" },
   ];
 
@@ -250,13 +250,6 @@ const buy = () => {
     { number: "01", icon: Sprout, title: "Plante", text: "Prepare o vaso e coloque suas primeiras sementes na terra." },
     { number: "02", icon: Droplets, title: "Cuide", text: "Água, luz e paciência. Acompanhe o primeiro broto aparecer." },
     { number: "03", icon: Leaf, title: "Colha", text: "Leve o que você cultivou para a sua mesa." },
-  ];
-
-  const audiences = [
-    { icon: Sprout, title: "Quem nunca plantou", text: "Um começo guiado, sem precisar entender tudo antes." },
-    { icon: Home, title: "Quem mora em apartamento", text: "Cultivo em vaso, para janela, varanda ou bancada." },
-    { icon: Gift, title: "Quem quer presentear", text: "Uma experiência no lugar de mais um objeto." },
-    { icon: Heart, title: "Quem quer desacelerar", text: "Um ritual simples para o fim do dia ou do fim de semana." },
   ];
 
   const occasions = ["Aniversário", "Chá de casa nova", "Amigo secreto", "Dia das Mães", "Natal", "Agradecimento"];
@@ -465,7 +458,7 @@ const buy = () => {
 
         {/* ===== SOBRE ===== */}
         <section id="sobre" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-36">
-          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <div className="mx-auto max-w-2xl">
             <Reveal>
               <div>
                 <SectionLabel>Sobre a ManjeriCo</SectionLabel>
@@ -484,22 +477,6 @@ const buy = () => {
                 >
                   Ver os guias <ArrowRight className="h-4 w-4" />
                 </button>
-              </div>
-            </Reveal>
-            <Reveal delay={120}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  { icon: Sprout, title: "Acessível", text: "Um começo simples, sem barreiras." },
-                  { icon: Heart, title: "Acolhedora", text: "Pensada para quem está aprendendo." },
-                  { icon: Leaf, title: "Natural", text: "Mais verde e calma na rotina." },
-                  { icon: Sun, title: "Companheira", text: "O guia segue com você depois da caixa." },
-                ].map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="rounded-[1.75rem] border border-[#173D2B]/10 bg-white/70 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <Icon className="h-6 w-6 text-[#C96A3B]" />
-                    <p className="mc-display mt-6 text-2xl text-[#173D2B]">{title}</p>
-                    <p className="mt-1.5 text-sm leading-6 text-[#526354]">{text}</p>
-                  </div>
-                ))}
               </div>
             </Reveal>
           </div>
@@ -675,30 +652,35 @@ const buy = () => {
           </div>
         </section>
 
-        {/* ===== PARA QUEM É ===== */}
-        <section className="bg-[#E8EDE4] px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+        {/* ===== COMUNIDADE ===== */}
+        <section id="comunidade" className="scroll-mt-24 bg-[#E8EDE4] px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-5xl">
             <Reveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <SectionLabel>Para quem é</SectionLabel>
+              <div className="max-w-2xl">
+                <SectionLabel>Comunidade</SectionLabel>
                 <h2 className="mc-display text-4xl font-light leading-[1.05] tracking-[-0.03em] text-[#173D2B] sm:text-5xl">
-                  Feito para quem quer <span className="italic text-[#C96A3B]">começar.</span>
+                  Toda primeira colheita <span className="italic text-[#C96A3B]">tem uma história.</span>
                 </h2>
+                <p className="mt-6 leading-8 text-[#526354]">
+                  Registre cada momento e publique com #MinhaPrimeiraColheita, marcando a @manjerico.oficial.
+                </p>
               </div>
             </Reveal>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {audiences.map(({ icon: Icon, title, text }, i) => (
-                <Reveal key={title} delay={i * 90}>
-                  <div className="h-full rounded-[1.75rem] bg-[#F8F4E9] p-8 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_44px_-28px_rgba(23,61,43,0.5)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-[#E8EDE4]">
-                      <Icon className="h-5 w-5 text-[#173D2B]" />
-                    </span>
-                    <h3 className="mc-display mt-8 text-2xl leading-tight text-[#173D2B]">{title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-[#526354]">{text}</p>
-                  </div>
+            <ol className="mt-12 grid gap-4 sm:grid-cols-4">
+              {["Plantei", "Nasceu", "Cresceu", "Colhi"].map((moment, i) => (
+                <Reveal key={moment} delay={i * 90}>
+                  <li className="rounded-[1.75rem] bg-[#F8F4E9] p-7">
+                    <span className="mc-display text-4xl font-light italic text-[#C96A3B]">0{i + 1}</span>
+                    <p className="mc-display mt-4 text-2xl text-[#173D2B]">{moment}</p>
+                  </li>
                 </Reveal>
               ))}
-            </div>
+            </ol>
+            <Reveal delay={200}>
+              <PrimaryButton onClick={() => window.open(INSTAGRAM_URL, "_blank", "noopener,noreferrer")} className="mt-10">
+                Ver no Instagram
+              </PrimaryButton>
+            </Reveal>
           </div>
         </section>
 

@@ -6,7 +6,9 @@ import { Plant, plants, recipes } from "./dados";
 
 export default function ReceitasPage() {
   const [filter, setFilter] = useState<Plant | "todas">("todas");
-  const list = recipes.filter((r) => filter === "todas" || r.plant === filter);
+  const list = recipes
+    .filter((r) => filter === "todas" || r.plant === filter)
+    .sort((a, b) => Number(!!b.first) - Number(!!a.first));
   const options: [Plant | "todas", string][] = [["todas", "Todas"], ["manjericao", "Manjericão"], ["malagueta", "Malagueta"]];
 
   return (
@@ -24,7 +26,7 @@ export default function ReceitasPage() {
       <div className="mt-5 space-y-4">
         {list.map((r) => (
           <Link key={r.slug} to={`/receitas/${r.slug}`} className="block overflow-hidden rounded-[1.75rem] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-            <div className={`px-6 py-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] ${r.plant === "manjericao" ? "bg-[#DCE6D8] text-[#173D2B]" : "bg-[#F0E1D4] text-[#B75B32]"}`}>{plants[r.plant].name}</div>
+            <div className={`px-6 py-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] ${r.plant === "manjericao" ? "bg-[#DCE6D8] text-[#173D2B]" : "bg-[#F0E1D4] text-[#B75B32]"}`}>{plants[r.plant].name} · {r.first ? "Primeira colheita" : "Colheita farta"}</div>
             <div className="p-6">
               <h2 className="mc-display text-2xl text-[#173D2B]">{r.title}</h2>
               <p className="mt-2 text-sm leading-6 text-[#526354]">{r.summary}</p>

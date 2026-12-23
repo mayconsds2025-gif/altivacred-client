@@ -21,6 +21,8 @@ export default function ReceitaPage() {
       <p className="mt-3 leading-7 text-[#526354]">{recipe.summary}</p>
       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-[#173D2B]"><Clock className="h-4 w-4" /> {recipe.time} · {recipe.level}</p>
 
+      <p className="mt-4 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6">{recipe.first ? "Dá para fazer com a sua primeira colheita." : "Pede uma colheita farta. Se a sua ainda é pequena, complete com o que comprar na feira."}</p>
+
       <section className="mt-8 rounded-[1.75rem] bg-white p-6">
         <div className="flex items-center justify-between">
           <h2 className="mc-display text-2xl text-[#173D2B]">Ingredientes</h2>

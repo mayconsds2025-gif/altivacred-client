@@ -124,7 +124,7 @@ export const problems = [
   { label: "Bichinhos ou furos", causes: ["Pulgões, lagartas ou mosquitinhos"], fix: "Retire à mão o que der e lave as folhas com água. Se persistir, procure orientação em uma loja de jardinagem." },
 ];
 
-export type Recipe = { slug: string; plant: Plant; title: string; summary: string; time: string; level: string; serves: number; ingredients: [number, string][]; steps: string[]; storage: string };
+export type Recipe = { first?: boolean; slug: string; plant: Plant; title: string; summary: string; time: string; level: string; serves: number; ingredients: [number, string][]; steps: string[]; storage: string };
 
 export const recipes: Recipe[] = [
   { slug: "pesto", plant: "manjericao", title: "Pesto de manjericão", summary: "O clássico que transforma massa, pão e legumes.", time: "10 min", level: "Fácil", serves: 4,
@@ -136,7 +136,7 @@ export const recipes: Recipe[] = [
   { slug: "molho-de-tomate", plant: "manjericao", title: "Molho de tomate fresco", summary: "O manjericão entra no final para manter o perfume.", time: "35 min", level: "Fácil", serves: 4,
     ingredients: [[1, "kg de tomates maduros"], [2, "dentes de alho"], [3, "colheres de sopa de azeite"], [15, "folhas de manjericão"], [0, "Sal a gosto"]],
     steps: ["Pique os tomates.", "Doure o alho no azeite em fogo baixo.", "Junte os tomates e o sal e cozinhe por cerca de 25 minutos.", "Desligue o fogo e misture o manjericão rasgado."], storage: "Na geladeira por até 3 dias, ou congelado." },
-  { slug: "limonada", plant: "manjericao", title: "Limonada com manjericão", summary: "Refrescante, para colher e beber na mesma tarde.", time: "5 min", level: "Fácil", serves: 4,
+  { slug: "limonada", first: true, plant: "manjericao", title: "Limonada com manjericão", summary: "Refrescante, para colher e beber na mesma tarde.", time: "5 min", level: "Fácil", serves: 4,
     ingredients: [[3, "limões"], [1, "litro(s) de água gelada"], [10, "folhas de manjericão"], [3, "colheres de sopa de açúcar"], [0, "Gelo a gosto"]],
     steps: ["Macere de leve as folhas com o açúcar.", "Esprema os limões sobre elas.", "Junte a água, misture e coe se quiser.", "Sirva com gelo."], storage: "Beba no mesmo dia." },
   { slug: "conserva", plant: "malagueta", title: "Malagueta em conserva", summary: "A pimenta da sua planta disponível por mais tempo.", time: "15 min", level: "Fácil", serves: 1,
@@ -151,4 +151,10 @@ export const recipes: Recipe[] = [
   { slug: "vinagrete", plant: "malagueta", title: "Vinagrete apimentado", summary: "Para o churrasco, com o ardor na medida.", time: "15 min", level: "Fácil", serves: 4,
     ingredients: [[2, "tomates"], [1, "cebola(s)"], [2, "pimentas malagueta"], [50, "ml de vinagre"], [50, "ml de azeite"], [0, "Cheiro-verde e sal a gosto"]],
     steps: ["Pique tomate e cebola em cubos pequenos.", "Pique a pimenta sem as sementes.", "Misture tudo com vinagre, azeite e sal.", "Descanse 10 minutos na geladeira."], storage: "Consuma no mesmo dia." },
+  { slug: "bruschetta", first: true, plant: "manjericao", title: "Bruschetta da primeira colheita", summary: "Poucas folhas bastam para celebrar.", time: "15 min", level: "Fácil", serves: 2,
+    ingredients: [[4, "fatias de pão italiano"], [2, "tomate(s)"], [6, "folhas de manjericão"], [2, "colheres de sopa de azeite"], [0, "Alho e sal a gosto"]],
+    steps: ["Toste o pão e esfregue o alho.", "Pique os tomates e tempere com azeite e sal.", "Cubra o pão com os tomates.", "Finalize com o manjericão que você colheu."], storage: "Sirva na hora." },
+  { slug: "ovos-com-malagueta", first: true, plant: "malagueta", title: "Ovos mexidos com malagueta", summary: "Uma única pimenta já muda o café da manhã.", time: "10 min", level: "Fácil", serves: 2,
+    ingredients: [[4, "ovos"], [1, "pimenta(s) malagueta"], [1, "colher(es) de sopa de manteiga"], [0, "Sal e cheiro-verde a gosto"]],
+    steps: ["Pique a pimenta sem as sementes.", "Derreta a manteiga em fogo baixo com a pimenta.", "Junte os ovos e mexa devagar.", "Desligue ainda cremoso e acerte o sal."], storage: "Sirva na hora." },
 ];

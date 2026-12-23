@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Droplets, Eye, Sun, Thermometer, Timer } from "lucide-react";
 import Layout, { InstagramCta, track } from "./Layout";
 import Planta from "./Planta";
+import Momento, { momentos } from "./Momento";
 import { Plant, plants, problems, recipes } from "./dados";
 
 // Guarda as escolhas só no aparelho da pessoa (sem banco de dados).
@@ -121,8 +122,12 @@ export default function GuiaIniciante() {
               })}
             </ul>
 
+            {completed === stage.tasks.length && <p role="status" className="mc-display mt-4 text-center text-xl italic text-[#47734C]">Etapa concluída. Você está fazendo crescer!</p>}
+
             <div className="mt-5 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><Eye className="h-4 w-4" /> O que esperar</p><p className="mt-1">{stage.expect}</p></div>
             <div className="mt-3 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><AlertTriangle className="h-4 w-4" /> Evite</p><p className="mt-1">{stage.avoid}</p></div>
+
+            <Momento key={`${plant}-${index}`} {...momentos[index]} />
 
             <div className="mt-5 flex justify-between text-sm font-semibold text-[#173D2B]">
               <button disabled={index === 0} onClick={() => setChosen(index - 1)} className="flex items-center gap-2 disabled:opacity-30"><ArrowLeft className="h-4 w-4" /> Anterior</button>
@@ -155,10 +160,10 @@ export default function GuiaIniciante() {
         <>
           <h2 className="mc-display mt-12 text-3xl text-[#173D2B]">Para a sua <span className="italic text-[#C96A3B]">colheita</span></h2>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            {recipes.filter((r) => r.plant === plant).map((r) => (
+            {recipes.filter((r) => r.plant === plant).sort((a, b) => Number(!!b.first) - Number(!!a.first)).map((r) => (
               <Link key={r.slug} to={`/receitas/${r.slug}`} className="rounded-2xl bg-white p-4">
                 <span className="mc-display block text-lg leading-tight text-[#173D2B]">{r.title}</span>
-                <span className="mt-2 block text-xs text-[#526354]">{r.time} · {r.level}</span>
+                <span className="mt-2 block text-xs text-[#526354]">{r.first ? "Primeira colheita" : "Colheita farta"} · {r.time}</span>
               </Link>
             ))}
           </div>
