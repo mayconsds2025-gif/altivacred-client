@@ -1,139 +1,171 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Droplets, Package, Scissors, Sprout, Sun } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Droplets, Eye, Sun, Thermometer, Timer } from "lucide-react";
 import Layout, { InstagramCta, track } from "./Layout";
+import Planta from "./Planta";
+import { Plant, plants, problems, recipes } from "./dados";
 
-type Plant = "manjericao" | "malagueta";
+// Guarda as escolhas só no aparelho da pessoa (sem banco de dados).
+function useSaved<T>(key: string, initial: T) {
+  const [value, setValue] = useState<T>(() => {
+    try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : initial; } catch { return initial; }
+  });
+  useEffect(() => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }, [key, value]);
+  return [value, setValue] as const;
+}
 
-const plants: Record<Plant, { name: string; light: string; lightMore: string; sprout: string; harvest: string; harvestMore: string }> = {
-  manjericao: {
-    name: "Manjericão",
-    light: "Deixe o vaso perto de uma janela com sol por 4 a 6 horas.",
-    lightMore: "Manjericão gosta de calor. Evite vento frio.",
-    sprout: "Costuma nascer em 1 a 2 semanas.",
-    harvest: "Em cerca de 2 meses, colha as pontas, logo acima de um par de folhas.",
-    harvestMore: "Retire as flores quando aparecerem, para a planta continuar dando folhas.",
-  },
-  malagueta: {
-    name: "Pimenta malagueta",
-    light: "Deixe o vaso no lugar com mais sol da casa.",
-    lightMore: "A malagueta gosta de calor e sol direto. Se a planta ficar grande, passe para um vaso maior.",
-    sprout: "Costuma levar de 2 a 4 semanas. Tenha paciência.",
-    harvest: "Depois de alguns meses, colha as pimentas quando ficarem vermelhas.",
-    harvestMore: "Lave as mãos depois de colher, não toque nos olhos e deixe longe de crianças e animais.",
-  },
+const today = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
-// Cada tela: uma frase de ação e, se precisar, um "saiba mais".
-const buildSteps = (plant: (typeof plants)[Plant]) => [
-  { icon: Package, title: "Prepare o vaso", text: "Coloque o substrato, deixando um dedo abaixo da borda.", more: "Se o vaso tiver furo no fundo, apoie em um pratinho para a água escorrer." },
-  { icon: Sprout, title: "Plante", text: "Espalhe poucas sementes e cubra com uma camada fina de substrato.", more: "Semente muito funda demora ou não nasce." },
-  { icon: Droplets, title: "Regue", text: "Deixe a terra úmida, sem encharcar.", more: "Toque na terra com o dedo: se estiver seca, regue. Borrifar evita que as sementes saiam do lugar." },
-  { icon: Sun, title: "Dê luz", text: plant.light, more: plant.lightMore },
-  { icon: Sprout, title: "Primeiro broto", text: plant.sprout, more: "Continue mantendo a terra úmida. Nasceu? Comemore e registre esse momento." },
-  { icon: Scissors, title: "Primeira colheita", text: plant.harvest, more: plant.harvestMore },
-];
-
-const problems = [
-  { label: "Não nasceu", answer: "Espere o prazo do sachê, mantendo a terra úmida e em lugar claro. Passou muito do prazo? Plante de novo, mais raso." },
-  { label: "Folha amarela", answer: "Geralmente é água demais. Espere a superfície secar antes de regar de novo." },
-  { label: "Planta murcha", answer: "Toque na terra. Seca: regue. Encharcada: pare de regar e deixe escorrer." },
-  { label: "Caule fino e comprido", answer: "Está faltando luz. Leve o vaso para um lugar mais claro." },
-  { label: "Mofo na terra", answer: "Regue menos e deixe o vaso em um lugar ventilado." },
-];
-
 export default function GuiaIniciante() {
-  const [plant, setPlant] = useState<Plant | null>(null);
-  const [index, setIndex] = useState(0);
+  const [plant, setPlant] = useSaved<Plant | null>("mc-planta", null);
+  const [date, setDate] = useSaved<string>("mc-plantio", "");
+  const [done, setDone] = useSaved<Record<string, boolean>>("mc-tarefas", {});
+  const [chosen, setChosen] = useState<number | null>(null);
   const [problem, setProblem] = useState<number | null>(null);
-  const steps = buildSteps(plants[plant ?? "manjericao"]);
-  const step = steps[index];
-  const Icon = step.icon;
 
   useEffect(() => track("AbriuGuiaIniciante"), []);
 
-  const navButton = "flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-30";
+  const data = plant ? plants[plant] : null;
+  const days = date ? Math.max(0, Math.floor((Date.parse(today()) - Date.parse(date)) / 86400000)) : null;
+  const current = data && days !== null ? data.stages.reduce((acc, s, i) => (days >= s.from ? i : acc), 0) : 0;
+  const index = chosen ?? current;
+  const stage = data?.stages[index];
+  const completed = stage ? stage.tasks.filter((_, i) => done[`${plant}-${index}-${i}`]).length : 0;
 
   return (
     <Layout title="Guia do Kit Iniciante">
-      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C96A3B]">Kit Iniciante</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C96A3B]">Kit Iniciante · Guia de cultivo</p>
+      <h1 className="mc-display mt-3 text-4xl font-light leading-tight text-[#173D2B] sm:text-5xl">
+        Sua primeira colheita <span className="italic text-[#C96A3B]">começa aqui.</span>
+      </h1>
 
-      <h2 className="mc-display mt-2 text-2xl text-[#173D2B]">O que você vai plantar?</h2>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         {(Object.keys(plants) as Plant[]).map((key) => (
           <button
             key={key}
-            onClick={() => {
-              setPlant(key);
-              setIndex(0);
-              track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta");
-            }}
+            onClick={() => { setPlant(key); setChosen(null); track(key === "manjericao" ? "GuiaManjericao" : "GuiaMalagueta"); }}
             aria-pressed={plant === key}
-            className={`rounded-2xl border px-3 py-4 text-sm font-semibold ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}
+            className={`rounded-3xl border p-4 text-left transition ${plant === key ? "border-[#173D2B] bg-[#173D2B] text-white shadow-lg" : "border-[#173D2B]/15 bg-white text-[#173D2B]"}`}
           >
-            {plants[key].name}
+            <span className="mc-display block text-xl leading-tight">{plants[key].name}</span>
+            <span className="mt-1 block text-xs italic opacity-70">{plants[key].latin}</span>
+            <span className="mt-3 block text-[0.65rem] font-semibold uppercase tracking-[0.18em] opacity-80">{plants[key].level}</span>
           </button>
+        ))}
+      </div>
+
+      {!data && <p className="mt-6 text-center leading-7 text-[#526354]">Escolha a semente que você vai plantar para montar o seu guia.</p>}
+
+      {data && stage && plant && (
+        <>
+          <p className="mt-6 leading-7 text-[#526354]">{data.tagline}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            {[
+              { icon: Timer, label: "Germina em", value: data.germination },
+              { icon: CalendarDays, label: "Colhe em", value: data.harvest },
+              { icon: Sun, label: "Sol", value: data.sun },
+              { icon: Droplets, label: "Água", value: data.water },
+            ].map(({ icon: Icon, label, value }) => (
+              <div key={label} className="rounded-2xl bg-white p-4">
+                <Icon className="h-5 w-5 text-[#47734C]" />
+                <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#526354]">{label}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#173D2B]">{value}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 flex items-center gap-2 text-xs text-[#526354]"><Thermometer className="h-4 w-4" /> {data.climate}. Prazos são médias e variam com clima e luz.</p>
+
+          <section className="mt-8 rounded-[1.75rem] bg-[#173D2B] p-6 text-[#F8F4E9]">
+            <label className="block text-sm font-semibold" htmlFor="plantio">Quando você plantou?</label>
+            <div className="mt-3 flex gap-2">
+              <input id="plantio" type="date" max={today()} value={date} onChange={(e) => { setDate(e.target.value); setChosen(null); }} className="min-w-0 flex-1 rounded-full bg-[#F8F4E9] px-4 py-3 text-sm text-[#173D2B]" />
+              <button onClick={() => { setDate(today()); setChosen(null); }} className="rounded-full bg-[#C96A3B] px-5 text-sm font-semibold">Hoje</button>
+            </div>
+            <Planta stage={index} plant={plant} />
+            <p className="mc-display text-center text-2xl">
+              {days === null ? "Sua jornada em 5 etapas" : <>Dia {days + 1}: <span className="italic text-[#D98A60]">{data.stages[current].title.toLowerCase()}</span></>}
+            </p>
+          </section>
+
+          <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
+            {data.stages.map((s, i) => (
+              <button key={s.title} onClick={() => setChosen(i)} aria-pressed={index === i} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${index === i ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}>
+                {i + 1}. {s.title}{days !== null && i === current ? " •" : ""}
+              </button>
+            ))}
+          </div>
+
+          <section className="mt-3 rounded-[1.75rem] bg-white p-6 shadow-sm">
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#C96A3B]">{stage.when}</p>
+            <h2 className="mc-display mt-1 text-3xl text-[#173D2B]">{stage.title}</h2>
+            <p className="mt-3 leading-7 text-[#526354]">{stage.intro}</p>
+
+            <div className="mt-5 flex items-center justify-between text-sm font-semibold text-[#173D2B]">
+              <span>O que fazer</span><span>{completed} de {stage.tasks.length}</span>
+            </div>
+            <div className="mt-2 h-1.5 rounded-full bg-[#173D2B]/10"><div className="h-full rounded-full bg-[#47734C] transition-all" style={{ width: `${(completed / stage.tasks.length) * 100}%` }} /></div>
+            <ul className="mt-3 space-y-2">
+              {stage.tasks.map((t, i) => {
+                const id = `${plant}-${index}-${i}`;
+                return (
+                  <li key={id}>
+                    <button onClick={() => setDone({ ...done, [id]: !done[id] })} aria-pressed={!!done[id]} className="flex w-full items-start gap-3 rounded-2xl bg-[#F8F4E9] p-3 text-left text-sm leading-6">
+                      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${done[id] ? "border-[#47734C] bg-[#47734C] text-white" : "border-[#173D2B]/30"}`}>{done[id] && <Check className="h-3 w-3" />}</span>
+                      {t}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-5 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><Eye className="h-4 w-4" /> O que esperar</p><p className="mt-1">{stage.expect}</p></div>
+            <div className="mt-3 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><p className="flex items-center gap-2 font-semibold text-[#173D2B]"><AlertTriangle className="h-4 w-4" /> Evite</p><p className="mt-1">{stage.avoid}</p></div>
+
+            <div className="mt-5 flex justify-between text-sm font-semibold text-[#173D2B]">
+              <button disabled={index === 0} onClick={() => setChosen(index - 1)} className="flex items-center gap-2 disabled:opacity-30"><ArrowLeft className="h-4 w-4" /> Anterior</button>
+              <button disabled={index === data.stages.length - 1} onClick={() => setChosen(index + 1)} className="flex items-center gap-2 disabled:opacity-30">Próxima <ArrowRight className="h-4 w-4" /></button>
+            </div>
+          </section>
+        </>
+      )}
+
+      <h2 className="mc-display mt-12 text-3xl text-[#173D2B]">Algo deu <span className="italic text-[#C96A3B]">errado?</span></h2>
+      <p className="mt-2 text-sm text-[#526354]">Toque no que você está vendo.</p>
+      <div className="mt-4 space-y-2">
+        {problems.map((p, i) => (
+          <div key={p.label} className="rounded-2xl bg-white">
+            <button onClick={() => setProblem(problem === i ? null : i)} aria-expanded={problem === i} className="flex w-full items-center justify-between p-4 text-left font-semibold text-[#173D2B]">
+              {p.label}<ChevronDown className={`h-4 w-4 transition ${problem === i ? "rotate-180" : ""}`} />
+            </button>
+            {problem === i && (
+              <div className="px-4 pb-4 text-sm leading-6">
+                <p className="font-semibold text-[#526354]">Causas comuns</p>
+                <ul className="mt-1 list-disc pl-5">{p.causes.map((c) => <li key={c}>{c}</li>)}</ul>
+                <p className="mt-3 rounded-xl bg-[#F0E1D4] p-3">{p.fix}</p>
+              </div>
+            )}
+          </div>
         ))}
       </div>
 
       {plant && (
-      <>
-      <div className="mt-5 flex gap-1.5">
-        {steps.map((s, i) => (
-          <button
-            key={s.title}
-            onClick={() => setIndex(i)}
-            aria-label={`Passo ${i + 1}: ${s.title}`}
-            className={`h-2 flex-1 rounded-full ${i <= index ? "bg-[#47734C]" : "bg-[#173D2B]/15"}`}
-          />
-        ))}
-      </div>
-
-      <section key={index} className="mt-5 flex min-h-[20rem] flex-col items-center rounded-3xl bg-white p-7 text-center shadow-sm">
-        <span className="rounded-full bg-[#E8EDE4] p-5">
-          <Icon className="h-10 w-10 text-[#47734C]" />
-        </span>
-        <h1 className="mc-display mt-5 text-3xl text-[#173D2B]">{step.title}</h1>
-        <p className="mt-3 text-lg leading-8">{step.text}</p>
-        <details className="mt-4 text-sm leading-6 text-[#526354]">
-          <summary className="cursor-pointer font-semibold text-[#C96A3B]">Saiba mais</summary>
-          <p className="mt-2">{step.more}</p>
-        </details>
-      </section>
-
-      <div className="mt-4 flex justify-between">
-        <button onClick={() => setIndex(index - 1)} disabled={index === 0} className={`${navButton} border border-[#173D2B]/20 text-[#173D2B]`}>
-          <ArrowLeft className="h-4 w-4" /> Voltar
-        </button>
-        <button onClick={() => setIndex(index + 1)} disabled={index === steps.length - 1} className={`${navButton} bg-[#173D2B] text-white`}>
-          Próximo <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-
-      </>
+        <>
+          <h2 className="mc-display mt-12 text-3xl text-[#173D2B]">Para a sua <span className="italic text-[#C96A3B]">colheita</span></h2>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {recipes.filter((r) => r.plant === plant).map((r) => (
+              <Link key={r.slug} to={`/receitas/${r.slug}`} className="rounded-2xl bg-white p-4">
+                <span className="mc-display block text-lg leading-tight text-[#173D2B]">{r.title}</span>
+                <span className="mt-2 block text-xs text-[#526354]">{r.time} · {r.level}</span>
+              </Link>
+            ))}
+          </div>
+        </>
       )}
 
-      <h2 className="mc-display mt-12 text-2xl text-[#173D2B]">Algo deu errado?</h2>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {problems.map((p, i) => (
-          <button
-            key={p.label}
-            onClick={() => setProblem(problem === i ? null : i)}
-            aria-expanded={problem === i}
-            className={`rounded-full border px-4 py-2.5 text-sm font-medium ${problem === i ? "border-[#173D2B] bg-[#173D2B] text-white" : "border-[#173D2B]/20 bg-white text-[#173D2B]"}`}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      {problem !== null && <p className="mt-4 rounded-2xl bg-[#F0E1D4] p-5 leading-7">{problems[problem].answer}</p>}
-
-      <div className="mt-12">
-        <InstagramCta text="Mostre sua planta no Instagram" />
-        <Link to="/receitas" className="mt-4 block text-center text-sm font-semibold text-[#173D2B] underline decoration-[#D98A60] decoration-2 underline-offset-8">
-          Ver receitas
-        </Link>
-      </div>
+      <div className="mt-12"><InstagramCta text="Mostre sua planta no Instagram" /></div>
     </Layout>
   );
 }
