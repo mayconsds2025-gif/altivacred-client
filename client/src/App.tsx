@@ -337,6 +337,7 @@ const buy = () => {
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#C96A3B] transition-all duration-300 group-hover:w-full" />
               </button>
             ))}
+            <a href="/guias" className="text-sm font-medium text-[#173D2B]/75 transition hover:text-[#173D2B]">Guias</a>
           </nav>
           <div className="hidden lg:block">
             <PrimaryButton onClick={buy} className="!px-6 !py-3">
@@ -367,6 +368,9 @@ const buy = () => {
                   {item.label}
                 </button>
               ))}
+              <a href="/guias" className="mc-display border-b border-[#173D2B]/10 py-4 text-left text-xl text-[#173D2B]">
+                Guias de cultivo
+              </a>
               <PrimaryButton
                 onClick={() => {
                   buy();
@@ -867,6 +871,9 @@ const buy = () => {
           <div>
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-[#D98A60]">Explorar</p>
             <ul className="mt-5 space-y-3 text-sm text-white/75">
+              <li>
+                <a href="/guias" className="transition hover:text-white">Guias de cultivo</a>
+              </li>
               {navItems.map((item) => (
                 <li key={item.id}>
                   <button onClick={() => scrollToSection(item.id)} className="transition hover:text-white">
