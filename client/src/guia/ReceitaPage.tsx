@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Clock, Minus, Plus } from "lucide-react";
 import Layout, { InstagramCta } from "./Layout";
@@ -11,6 +11,8 @@ export default function ReceitaPage() {
   const recipe = recipes.find((r) => r.slug === slug);
   const [times, setTimes] = useState(1);
   const [marked, setMarked] = useState<Record<string, boolean>>({});
+  const [done, setDone] = useState<number[]>([]);
+  useEffect(() => { setDone([]); setMarked({}); setTimes(1); }, [slug]);
   if (!recipe) return <Navigate to="/receitas" replace />;
 
   return (
@@ -46,11 +48,15 @@ export default function ReceitaPage() {
       </section>
 
       <h2 className="mc-display mt-10 text-2xl text-[#173D2B]">Modo de preparo</h2>
-      <ol className="mt-4 space-y-4">
+      <p className="mt-1 text-sm text-[#526354]" aria-live="polite">{done.length === recipe.steps.length ? "Pronto. Bom apetite!" : "Toque em cada passo quando terminar."}</p>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#173D2B]/10"><div className="h-full bg-[#C96A3B] transition-all duration-500" style={{ width: `${(done.length / recipe.steps.length) * 100}%` }} /></div>
+      <ol className="mt-4 space-y-3">
         {recipe.steps.map((s, i) => (
-          <li key={s} className="flex gap-4">
-            <span className="mc-display grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#173D2B] italic text-white">{i + 1}</span>
-            <p className="pt-1 leading-7">{s}</p>
+          <li key={s}>
+            <button aria-pressed={done.includes(i)} onClick={() => setDone(done.includes(i) ? done.filter((d) => d !== i) : [...done, i])} className={`flex w-full gap-4 rounded-2xl p-4 text-left transition ${done.includes(i) ? "bg-[#E8EDE4]" : "bg-white"}`}>
+              <span className={`mc-display grid h-9 w-9 shrink-0 place-items-center rounded-full italic text-white ${done.includes(i) ? "bg-[#47734C]" : "bg-[#173D2B]"}`}>{done.includes(i) ? <Check className="h-4 w-4" /> : i + 1}</span>
+              <span className="pt-1 leading-7">{s}</span>
+            </button>
           </li>
         ))}
       </ol>
