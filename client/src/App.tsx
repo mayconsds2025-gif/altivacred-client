@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     question: "O que vem no Kit Iniciante?",
-    answer: "Um vaso de aproximadamente 13 × 11 cm, substrato para hortaliças, três ferramentas de jardinagem e sementes de manjericão ou pimenta malagueta, à sua escolha.",
+    answer: "Um vaso de aproximadamente 13 × 10 cm, substrato para hortaliças, três ferramentas de jardinagem e sementes de manjericão ou pimenta malagueta, à sua escolha.",
   },
   {
     question: "Funciona em apartamento?",
@@ -253,7 +253,7 @@ const buy = () => {
   const kitItems = [
     { icon: Sprout, tone: "bg-[#E8EDE4]", iconColor: "text-[#47734C]", title: "Sementes", text: "Manjericão ou pimenta malagueta, você escolhe.", tag: "01" },
     { icon: Package, tone: "bg-[#F0E1D4]", iconColor: "text-[#C96A3B]", title: "Substrato para Hortaliças", text: "A base certa para o plantio.", tag: "02" },
-    { icon: Leaf, tone: "bg-[#E5D7BE]", iconColor: "text-[#173D2B]", title: "Vaso 13 × 11 cm", text: "Espaço para a planta se desenvolver.", tag: "03" },
+    { icon: Leaf, tone: "bg-[#E5D7BE]", iconColor: "text-[#173D2B]", title: "Vaso 13 × 10 cm", text: "Espaço para a planta se desenvolver.", tag: "03" },
     { icon: Check, tone: "bg-[#DCE6D8]", iconColor: "text-[#47734C]", title: "3 ferramentas", text: "Praticidade em cada etapa do cuidado.", tag: "04" },
   ];
 
