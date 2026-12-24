@@ -31,7 +31,7 @@ import NaMesa from "./guia/NaMesa";
  */
 
 const MERCADO_LIVRE_URL = "https://www.mercadolivre.com.br/kit-jardinagem-iniciante-com-vasos-e-ferramentas/up/MLBU5565398724";
-const INSTAGRAM_URL = "https://www.instagram.com/manjerico.oficial";
+const INSTAGRAM_URL = "https://www.instagram.com/manjerico.oficial/";
 
 const faqs = [
   {

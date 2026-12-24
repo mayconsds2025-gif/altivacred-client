@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import logo from "../assets/Logotipo.webp";
 
-export const INSTAGRAM_URL = "https://www.instagram.com/manjerico.oficial";
+export const INSTAGRAM_URL = "https://www.instagram.com/manjerico.oficial/";
 
 export function track(event: string) {
   const fbq = (window as any).fbq;
