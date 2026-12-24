@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, Check, ChevronDown, ChevronLeft, Eye, LifeBuoy, List, X } from "lucide-react";
-import { InstagramCta, track } from "./Layout";
+import { track } from "./Layout";
 import Cena from "./Cena";
 import Planta from "./Planta";
 import Momento, { momentos } from "./Momento";
+import Parabens from "./Parabens";
 import { Card, Plant, Stage, plants, problems, recipes } from "./dados";
 import { Kit } from "./kits";
 import { fichas, tema } from "./temas";
@@ -269,15 +270,13 @@ export default function GuiaKit({ kit }: { kit: Kit }) {
 
           {slide.kind === "final" && plant && (
             <>
-              <Stageframe small><Planta stage={4} plant={plant} /></Stageframe>
-              <Eyebrow>Da planta para a mesa</Eyebrow>
-              <Title>Agora, <span className="italic text-[var(--accent)]">saboreie.</span></Title>
+              <Parabens plant={plant} />
+              <p className="mt-8 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">Da planta para a mesa</p>
               <div className="mt-4 space-y-2">
                 {recipes.filter((r) => r.plant === plant).sort((a, b) => Number(!!b.first) - Number(!!a.first)).slice(0, 3).map((r) => (
                   <Link key={r.slug} to={`/receitas/${r.slug}`} className="flex items-center justify-between rounded-2xl bg-[var(--card)] p-4 text-sm font-semibold text-[var(--title)]">{r.title}<ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent)]" /></Link>
                 ))}
               </div>
-              <div className="mt-4"><InstagramCta text="Mostre sua colheita" /></div>
               <button onClick={() => go(0)} className="mt-4 text-sm font-semibold text-[var(--title)] underline">Voltar ao começo</button>
             </>
           )}
