@@ -1,0 +1,18 @@
+// Fotos das receitas. Sem foto, a receita usa a ilustração.
+import limonada from "../assets/receitas/limonada.webp";
+import bruschetta from "../assets/receitas/bruschetta.webp";
+import ovos from "../assets/receitas/ovos-com-malagueta.webp";
+import manteiga from "../assets/receitas/manteiga-de-manjericao.webp";
+import pasta from "../assets/receitas/pasta-cremosa-malagueta.webp";
+import pesto from "../assets/receitas/pesto.webp";
+import caprese from "../assets/receitas/caprese.webp";
+
+export const fotos: Record<string, string> = {
+  pesto,
+  caprese,
+  limonada,
+  bruschetta,
+  "ovos-com-malagueta": ovos,
+  "manteiga-de-manjericao": manteiga,
+  "pasta-cremosa-malagueta": pasta,
+};

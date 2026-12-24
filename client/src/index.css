@@ -13,6 +13,7 @@ html, body, #root {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden !important;  /* evita scroll lateral */
+  overflow-x: clip !important; /* clip nao quebra o cabecalho fixo */
   overscroll-behavior-x: none;     /* Android e Chrome mobile fix */
 }
 

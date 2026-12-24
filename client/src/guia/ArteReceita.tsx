@@ -1,4 +1,5 @@
 import React from "react";
+import { fotos } from "./fotos";
 
 // Ilustrações próprias dos pratos, vistas de cima (sem fotos de terceiros).
 type Tipo = "tigela" | "prato" | "copo" | "pote" | "torrada" | "frigideira" | "doce";
@@ -47,6 +48,8 @@ const Pecas = ({ lista, pontos }: { lista: string[]; pontos: [number, number, nu
 );
 
 export default function ArteReceita({ slug, className = "" }: { slug: string; className?: string }) {
+  const foto = fotos[slug];
+  if (foto) return <img src={foto} alt="" loading="lazy" className={`object-cover ${className}`} />;
   const a = artes[slug] ?? artes.pesto;
   const sombra = <ellipse cx="206" cy="128" rx="100" ry="96" fill="#173D2B" opacity=".12" />;
   return (
