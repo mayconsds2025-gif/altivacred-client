@@ -3,6 +3,8 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Clock, Minus, Plus } from "lucide-react";
 import Layout, { InstagramCta } from "./Layout";
 import { plants, recipes } from "./dados";
+import ArteReceita from "./ArteReceita";
+import { extras } from "./extras";
 
 const format = (n: number) => (Math.round(n * 4) / 4).toLocaleString("pt-BR");
 
@@ -15,13 +17,19 @@ export default function ReceitaPage() {
   useEffect(() => { setDone([]); setMarked({}); setTimes(1); }, [slug]);
   if (!recipe) return <Navigate to="/receitas" replace />;
 
+  const extra = extras[recipe.slug];
+  const outras = recipes.filter((r) => r.plant === recipe.plant && r.slug !== recipe.slug).slice(0, 3);
+
   return (
     <Layout title={recipe.title}>
       <Link to="/receitas" className="flex items-center gap-2 text-sm font-semibold text-[#173D2B]"><ArrowLeft className="h-4 w-4" /> Receitas</Link>
+      <ArteReceita slug={recipe.slug} className="mt-4 h-56 w-full rounded-[1.75rem]" />
       <p className="mt-6 text-xs font-semibold uppercase tracking-[0.26em] text-[#C96A3B]">{plants[recipe.plant].name}</p>
       <h1 className="mc-display mt-2 text-4xl font-light text-[#173D2B]">{recipe.title}</h1>
       <p className="mt-3 leading-7 text-[#526354]">{recipe.summary}</p>
       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-[#173D2B]"><Clock className="h-4 w-4" /> {recipe.time} · {recipe.level}</p>
+
+      {extra && <p className="mc-display mt-4 text-lg italic leading-7 text-[#526354]">{extra.historia}</p>}
 
       <p className="mt-4 rounded-2xl bg-[#E8EDE4] p-4 text-sm leading-6">{recipe.first ? "Dá para fazer com a sua primeira colheita." : "Pede uma colheita farta. Se a sua ainda é pequena, complete com o que comprar na feira."}</p>
 
@@ -60,7 +68,26 @@ export default function ReceitaPage() {
           </li>
         ))}
       </ol>
-      <p className="mt-8 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><strong>Como guardar:</strong> {recipe.storage}</p>
+      {extra && (
+        <dl className="mt-8 space-y-3">
+          {([["Dica de quem planta", extra.dica], ["Para variar", extra.variacao], ["Combina com", extra.combina]]).map(([titulo, texto]) => (
+            <div key={titulo} className="rounded-2xl bg-white p-4">
+              <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#C96A3B]">{titulo}</dt>
+              <dd className="mt-1 text-sm leading-6">{texto}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="mt-3 rounded-2xl bg-[#F0E1D4] p-4 text-sm leading-6"><strong>Como guardar:</strong> {recipe.storage}</p>
+      <h2 className="mc-display mt-10 text-2xl text-[#173D2B]">Continue cozinhando</h2>
+      <div className="mt-4 space-y-3">
+        {outras.map((r) => (
+          <Link key={r.slug} to={`/receitas/${r.slug}`} className="flex items-center gap-4 overflow-hidden rounded-2xl bg-white pr-4 transition hover:shadow-lg">
+            <ArteReceita slug={r.slug} className="h-20 w-28 shrink-0" />
+            <span className="mc-display text-lg leading-tight text-[#173D2B]">{r.title}</span>
+          </Link>
+        ))}
+      </div>
       <div className="mt-8"><InstagramCta text="Poste seu prato no Instagram" /></div>
     </Layout>
   );
