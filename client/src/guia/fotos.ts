@@ -4,6 +4,7 @@ import bruschetta from "../assets/receitas/bruschetta.webp";
 import ovos from "../assets/receitas/ovos-com-malagueta.webp";
 import manteiga from "../assets/receitas/manteiga-de-manjericao.webp";
 import pasta from "../assets/receitas/pasta-cremosa-malagueta.webp";
+import vinagrete from "../assets/receitas/vinagrete.webp";
 import geleia from "../assets/receitas/geleia.webp";
 import molhoTomate from "../assets/receitas/molho-de-tomate.webp";
 import conserva from "../assets/receitas/conserva.webp";
@@ -11,6 +12,7 @@ import pesto from "../assets/receitas/pesto.webp";
 import caprese from "../assets/receitas/caprese.webp";
 
 export const fotos: Record<string, string> = {
+  vinagrete,
   geleia,
   "molho-de-tomate": molhoTomate,
   conserva,
